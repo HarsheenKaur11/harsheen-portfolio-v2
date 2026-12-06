@@ -1,0 +1,43 @@
+# Harsheen's Portfolio — V2
+
+A recruiter-friendly editorial portfolio connected to Harsheen's World, a keyboard-accessible interactive isometric neighbourhood. Everything required to render the website is included locally: no CDN, API keys, npm installation or external font downloads.
+
+## Start locally on Windows
+
+1. Extract the complete ZIP to a dedicated project folder.
+2. Open that folder in Antigravity (the folder containing `index.html`).
+3. Open `index.html` in a modern browser, or run a local static server from the project folder.
+
+With Python installed, run `py -m http.server 8000` in the Antigravity terminal and open `http://localhost:8000`. If port 8000 is in use, choose a different port. Stop the server with Ctrl+C. All project files are relative to the extracted root. A static server is preferable when developing and testing the PDF download and browser storage features.
+
+## What is included
+
+- Three professional color palettes: Editorial Bloom, Botanical Studio, Midnight Tech. Select the round theme control in the header.
+- Four visual project case studies, with category filters and architecture/process summaries.
+- Searchable skill gallery with local SVG brand-inspired icons and distinct pictograms for concepts. Click a skill to see context.
+- Three professional roles, education, nine certifications, and NIQ recognition.
+- Harsheen's World with seven destinations, day/night toggle, zoom and scroll/pan, tour progress, reset, and accessible directory navigation.
+- Single consolidated two-page general resume in PDF and editable Markdown. No original role-specific PDFs are included in V2.
+
+## Source structure
+
+```
+index.html                         Page shell, sections, original hero SVG
+assets/styles.css                 Responsive design and color systems
+assets/data.js                    Profile, projects, jobs, skills, education, awards, map destinations
+assets/app.js                     Rendering, project case studies, filters, SVG skill icons, dialogs, settings
+assets/city.js                    Isometric city geometry and building interactions
+resumes/Harsheen_Kaur_General_Resume.pdf
+resumes/Harsheen_Kaur_General_Resume.md
+AGENTS.md                         Scope and guardrails for Antigravity
+```
+
+## Content and publication notes
+
+The three source resumes describe the same four projects and nine certifications; these have been deduplicated. Samvaad has been omitted from both the site and the general resume to keep the professional profile consistent. The consolidated public-facing resume omits the original phone number and postal code; email and LinkedIn are retained. Review these contact details before hosting.
+
+Project artwork and small data charts are illustrative UI concepts, not original screenshots or live product data. Reported model metrics are copied from the resumes; the original evaluation methodology was not supplied. No GitHub links, live demos, unsupported accomplishments, or skill proficiency percentages have been invented. Skill brand-inspired SVG icons are locally drawn approximations, not official downloaded logo assets; they can be replaced with verified trademark-compatible assets later. Conceptual skills use semantic pictograms. The city is SVG-based 2.5D, not a full 3D engine.
+
+## QA performed
+
+Chromium desktop (1440 x 1000) and mobile (390 x 844) layouts tested: initial render, project filters, case-study navigation, skill search and details, all three themes, day/night switching, seven building destinations, tour progress, zoom, keyboard opening, dialog closing, and resume link markup. Mobile page width checked for horizontal overflow. No JavaScript errors occurred in these checks. The test environment blocked direct file and HTTP navigation, so the actual source HTML, CSS and JS were loaded inline into Chromium for rendering and interaction tests. Local URL navigation, actual PDF opening/download and persisted browser storage on the deployed site should be confirmed after extraction. The PDF was rendered and visually checked separately. Public hosting is not included.
