@@ -1,0 +1,643 @@
+/* The neighbourhood follows its own clock, independently of the portfolio palette. */
+.city,
+.modal.world-modal {
+  --paper: #fbf7f0;
+  --ink: #183d3e;
+  --muted: #526364;
+  --accent: #19605c;
+  --accent-dark: #164945;
+  --line: #dcd6c9;
+  --surface: #fffdf9;
+  --subtle: #f2eee8;
+  --soft: #e5efea;
+  --brass: #926227;
+  --on-accent: white;
+  color-scheme: light;
+  background: var(--paper);
+  color: var(--ink);
+}
+.city:not(.day),
+.modal.world-modal.after-dark {
+  --paper: #10172e;
+  --ink: #fcf4e8;
+  --muted: #c1c9df;
+  --accent: #bdb2f7;
+  --accent-dark: #d9d3ff;
+  --line: #374360;
+  --surface: #1b2641;
+  --soft: #302e51;
+  --subtle: #29324c;
+  --brass: #efc58d;
+  --on-accent: #131a30;
+  color-scheme: dark;
+}
+.city,
+.professional.hidden {
+  display: none;
+}
+.city.active {
+  display: block;
+  min-height: 100dvh;
+  transition:
+    background 0.5s,
+    color 0.4s;
+}
+.city header,
+.city-wrap {
+  width: min(1540px, 93%);
+  margin: auto;
+}
+.city header {
+  display: flex;
+  gap: 12px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: nowrap;
+}
+.city nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 3vw, 42px);
+  font-size: 14px;
+  font-weight: 600;
+}
+.city nav button,
+.city .btn:not(.solid) {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: inherit;
+  padding: 11px 16px;
+  border-radius: 24px;
+}
+.city nav a:hover,
+.city nav button:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.city .btn {
+  border-radius: 24px;
+}
+.city .solid,
+:root[data-theme] .modal.world-modal .solid {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+.city-wrap {
+  display: grid;
+  grid-template-columns: 29% minmax(0, 1fr);
+  column-gap: 3%;
+  grid-template-rows: auto auto;
+  align-content: center;
+  min-height: calc(100dvh - 82px);
+  padding: 26px 0;
+}
+.city-copy {
+  align-self: end;
+}
+.city-copy h1 {
+  font:
+    normal clamp(42px, 4.05vw, 69px)/1.01 Georgia,
+    serif;
+  letter-spacing: -0.048em;
+  margin: 18px 0;
+}
+.city-copy em {
+  display: block;
+  color: var(--accent);
+  text-wrap: balance;
+}
+.city-copy p,
+.room-guide p {
+  line-height: 1.64;
+  color: var(--muted);
+  margin: 12px 0;
+}
+.city-copy .actions {
+  gap: 9px;
+  margin-top: 20px;
+}
+.city-copy .actions .btn {
+  font-size: clamp(12px, 0.98vw, 15px);
+  padding: 11px clamp(12px, 1.2vw, 20px);
+}
+.directory {
+  align-self: start;
+  margin-top: 28px;
+}
+.city-progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+.city-progress button {
+  min-height: 36px;
+  color: var(--muted);
+}
+.city-progress progress {
+  grid-column: 1/-1;
+  width: 100%;
+  height: 5px;
+  border: 0;
+  background: var(--line);
+  accent-color: var(--accent);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.city-progress progress::-webkit-progress-bar {
+  background: var(--line);
+}
+.city-progress progress::-webkit-progress-value {
+  background: var(--accent);
+}
+#city-legend,
+.room-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 18px;
+}
+#city-legend button,
+.room-list button,
+.room-controls button,
+.world-modal [data-light] {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  gap: 8px;
+  padding: 9px;
+  min-height: 44px;
+}
+#city-legend span,
+.room-list span {
+  font:
+    italic 15px Georgia,
+    serif;
+  color: var(--brass);
+}
+#city-legend .visited span {
+  font-size: 0;
+}
+#city-legend .visited span::after {
+  content: '✓';
+  font: 700 15px Arial;
+  color: var(--accent);
+}
+#city-legend button:hover,
+.room-list button:is(:hover, [aria-pressed='true']),
+.room-controls button:hover,
+.world-modal [data-light]:hover {
+  background: var(--soft);
+  border-color: var(--accent);
+}
+.city-map {
+  grid-column: 2;
+  grid-row: 1/3;
+  align-self: center;
+  min-width: 0;
+}
+.map-viewport {
+  position: relative;
+  aspect-ratio: 3/2;
+  border-radius: 22px;
+  overflow: clip;
+  isolation: isolate;
+  background: var(--subtle);
+  touch-action: pan-y;
+  user-select: none;
+  box-shadow: 0 15px 34px #291d1610;
+}
+.map-viewport.magnified {
+  cursor: grab;
+  touch-action: none;
+}
+#map,
+.scene,
+.scene img,
+.landmark,
+.landmark svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#map {
+  transition: transform 0.32s ease;
+  container-type: inline-size;
+}
+.dragging #map {
+  transition: none;
+  cursor: grabbing;
+}
+.scene {
+  transition: transform 0.45s ease;
+}
+.scene.approach {
+  transform: scale(1.12);
+}
+.scene img {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.scene img.visible {
+  opacity: 1;
+}
+.city .landmark {
+  pointer-events: none;
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: #132f2f;
+  outline: none;
+}
+.landmark polygon {
+  fill: transparent;
+  pointer-events: all;
+  transition:
+    fill 0.2s,
+    stroke 0.2s;
+  cursor: pointer;
+  stroke-linejoin: round;
+}
+.landmark:is(:hover, :focus-visible, .lit, .selected) polygon {
+  fill: #ffe1a330;
+  stroke: #ffe3ad;
+  stroke-width: 3;
+  filter: drop-shadow(0 0 9px #ffdf97);
+}
+.plate {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: max-content;
+  min-width: var(--w);
+  min-height: var(--h);
+  padding: 2px 0.42em;
+  pointer-events: auto;
+  cursor: pointer;
+  border: 1px solid #845722;
+  border-radius: 5px;
+  background: linear-gradient(#fffdf1, #ffe8be);
+  box-shadow:
+    inset 0 0 0 1px #e3b774,
+    0 2px 3px #32170055;
+  font:
+    700 max(10px, 1.44cqw)/1.08 Arial,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+[data-building='projects'] .plate,
+[data-building='education'] .plate {
+  width: max(7.9em, var(--w));
+  text-wrap: balance;
+  font-size: max(10px, 1.24cqw);
+}
+.landmark:is(:hover, :focus-visible, .lit, .selected) .plate {
+  background: #fffbea;
+  box-shadow:
+    0 0 0 2px #155658,
+    0 0 0 4px #ffe9b2,
+    0 4px 15px #3a1e004d;
+}
+.map-toolbar,
+.switch,
+.zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.map-toolbar {
+  margin-top: 16px;
+  justify-content: space-between;
+}
+.switch,
+.zoom-controls {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 3px;
+}
+.map-toolbar button {
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 24px;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  font-size: 14px;
+  color: inherit;
+}
+.switch button {
+  padding: 6px 15px;
+}
+.switch [aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.zoom-controls button:not([data-zoom='reset']) {
+  font-size: 22px;
+}
+.zoom-controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.map-toolbar button:enabled:hover {
+  box-shadow: inset 0 0 0 1px var(--brass);
+}
+#map-hint {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin: -34px 165px 14px;
+  line-height: 20px;
+}
+.failed #map {
+  display: none;
+}
+.map-error {
+  padding: 10%;
+  text-align: center;
+}
+
+body:has(.world-modal[open]) {
+  overflow: hidden;
+}
+.world-modal[open] {
+  animation: arrive 0.3s ease-out;
+  scroll-padding: 86px 0;
+}
+@keyframes arrive {
+  from {
+    transform: translateY(12px) scale(0.97);
+    opacity: 0.35;
+  }
+}
+.world-modal .modal-top {
+  gap: 10px;
+}
+.world-modal [data-light] {
+  margin-left: auto;
+  border-radius: 24px;
+  white-space: nowrap;
+  min-height: 40px;
+}
+.world-modal .close {
+  flex: none;
+}
+.place-header {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface);
+  overflow: hidden;
+  margin-bottom: 22px;
+  gap: 4%;
+}
+.place-header img {
+  display: block;
+  width: clamp(105px, 25%, 190px);
+  height: auto;
+}
+.place-header h3,
+.room-text h3 {
+  font:
+    normal clamp(22px, 3vw, 37px)/1.1 Georgia,
+    serif;
+  letter-spacing: -0.035em;
+  margin: 9px 0;
+}
+.place-header > div {
+  padding: 10px 12px 10px 0;
+}
+.home-view {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  align-items: center;
+  gap: 24px;
+}
+.house {
+  position: relative;
+  width: min(100%, 56dvh);
+  margin: auto;
+}
+.house img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 14px;
+}
+.house button {
+  position: absolute;
+  background: linear-gradient(125deg, #fff1, transparent 45%);
+  border: 0;
+  padding: 0;
+  outline-offset: 0;
+}
+.house button:is(:hover, :focus-visible, [aria-pressed='true']) {
+  box-shadow:
+    inset 0 0 0 3px #ffe7a0,
+    inset 0 0 26px #ffdf86aa,
+    0 0 12px #ffe3a4;
+}
+.house button:focus-visible {
+  outline: 3px solid #17494a;
+}
+.house button span {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%, 25%);
+  color: white;
+  padding: 3px 7px;
+  background: #173836;
+  border: 1px solid #dfb57c;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.house button:is(:hover, :focus-visible, [aria-pressed='true']) span {
+  background: #fff2d7;
+  color: #123533;
+}
+.room-card {
+  margin-top: 14px;
+  border-radius: 15px;
+  padding: 18px;
+  background: var(--soft);
+}
+.room-controls {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.room-text p {
+  min-height: 3.3em;
+}
+.room-guide {
+  min-width: 0;
+}
+@media (max-width: 1250px) {
+  .city-wrap {
+    grid-template-columns: 32% 65%;
+  }
+  #city-legend button {
+    font-size: 12px;
+    padding: 7px;
+  }
+  #map-hint {
+    margin: 10px 0 0;
+  }
+}
+@media (max-width: 950px) {
+  .city-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-height: 0;
+    width: min(94%, 810px);
+  }
+  .city-copy,
+  .directory,
+  .city-map {
+    width: 100%;
+  }
+  .city-copy p {
+    max-width: 65ch;
+  }
+  .city-copy em {
+    display: block;
+  }
+  .directory {
+    margin-top: 0;
+  }
+  #city-legend {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .home-view {
+    display: block;
+  }
+  .house {
+    max-width: 390px;
+    margin-bottom: 22px;
+  }
+  .room-guide:has(.room-card:not([hidden])) > :not(.room-card) {
+    display: none;
+  }
+  .room-card:not([hidden]) {
+    margin-top: 0;
+    border: 1px solid var(--line);
+  }
+  .world-modal .modal-top h2 {
+    font-size: 21px;
+  }
+  .world-modal .modal-top {
+    padding: 10px;
+    gap: 6px;
+  }
+  .world-modal .modal-footer {
+    padding: 10px;
+    gap: 5px;
+  }
+  .world-modal .modal-footer button {
+    flex: 1;
+    line-height: 1.25;
+  }
+  .place-header h3 {
+    font-size: 21px;
+  }
+  .house button span {
+    font-size: 10px;
+    padding: 2px 4px;
+  }
+  .city header {
+    flex-wrap: wrap;
+    padding: 12px 0;
+  }
+  .city nav {
+    justify-content: space-between;
+    flex: 1;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  .city nav button {
+    padding: 8px 12px;
+  }
+  .city-copy,
+  .directory {
+    padding: 0 2%;
+  }
+  .city-copy p {
+    font-size: 14px;
+  }
+  .city-copy h1 {
+    font-size: clamp(35px, 9.2vw, 50px);
+    margin: 12px 0;
+  }
+  .city-copy .actions {
+    margin-top: 14px;
+  }
+  .city-wrap {
+    padding: 20px 0;
+  }
+  #city-legend {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .map-viewport {
+    border-radius: 13px;
+  }
+  .map-toolbar {
+    margin-top: 12px;
+  }
+  .switch button {
+    padding: 5px 10px;
+  }
+  .map-toolbar button {
+    font-size: 13px;
+    min-width: 36px;
+  }
+  #map-hint {
+    font-size: 12px;
+  }
+}
+@media (max-width: 480px) {
+  .city nav {
+    flex-basis: 100%;
+  }
+  .plate {
+    min-height: 20px;
+    padding: 2px 4px;
+  }
+  .plate:before {
+    content: '';
+    position: absolute;
+    inset: -7px -2px;
+  }
+}
+@media (max-width: 355px) {
+  .switch button {
+    padding: 4px 6px;
+  }
+  .map-toolbar button {
+    min-width: 32px;
+  }
+  .city-copy .actions .btn {
+    font-size: 11px;
+    padding: 9px;
+  }
+}

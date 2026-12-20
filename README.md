@@ -1,6 +1,6 @@
 # Harsheen's Portfolio — V2
 
-A recruiter-friendly editorial portfolio connected to Harsheen's World, a keyboard-accessible interactive isometric neighbourhood. Everything required to render the website is included locally: no CDN, API keys, npm installation or external font downloads.
+A recruiter-friendly editorial portfolio connected to Harsheen's World, a keyboard-accessible interactive illustrated neighbourhood. Everything required to render the website is included locally: no CDN, API keys, npm installation or external font downloads.
 
 ## Start locally on Windows
 
@@ -26,7 +26,9 @@ index.html                         Page shell, sections, original hero SVG
 assets/styles.css                 Responsive design and color systems
 assets/data.js                    Profile, projects, jobs, skills, education, awards, map destinations
 assets/app.js                     Rendering, project case studies, filters, SVG skill icons, dialogs, settings
-assets/city.js                    Isometric city geometry and building interactions
+assets/city.js                    Landmark and room navigation, camera and lighting
+assets/world.css                  Responsive neighbourhood and detail views
+assets/world/                     Local WebP maps, landmark renders and six-room cutaway
 resumes/Harsheen_Kaur_General_Resume.pdf
 resumes/Harsheen_Kaur_General_Resume.md
 AGENTS.md                         Scope and guardrails for Antigravity
@@ -36,8 +38,8 @@ AGENTS.md                         Scope and guardrails for Antigravity
 
 The three source resumes describe the same four projects and nine certifications; these have been deduplicated. Samvaad has been omitted from both the site and the general resume to keep the professional profile consistent. The consolidated public-facing resume omits the original phone number and postal code; email and LinkedIn are retained. Review these contact details before hosting.
 
-Project artwork and small data charts are illustrative UI concepts, not original screenshots or live product data. Reported model metrics are copied from the resumes; the original evaluation methodology was not supplied. No GitHub links, live demos, unsupported accomplishments, or skill proficiency percentages have been invented. Skill brand-inspired SVG icons are locally drawn approximations, not official downloaded logo assets; they can be replaced with verified trademark-compatible assets later. Conceptual skills use semantic pictograms. The city is SVG-based 2.5D, not a full 3D engine.
+Project artwork and small data charts are illustrative UI concepts, not original screenshots or live product data. Reported model metrics are copied from the resumes; the original evaluation methodology was not supplied. No GitHub links, live demos, unsupported accomplishments, or skill proficiency percentages have been invented. Skill brand-inspired SVG icons are locally drawn approximations, not official downloaded logo assets; they can be replaced with verified trademark-compatible assets later. Conceptual skills use semantic pictograms. Open `/#city` to visit the neighbourhood. The map uses matched day and night renders with SVG hit regions and live HTML signs. The 1536 × 1024 map and 1199 × 1312 house coordinates are in `assets/data.js`. Keep those aspect ratios and landmark positions when replacing the artwork.
 
-## QA performed
+## Original release QA
 
 Chromium desktop (1440 x 1000) and mobile (390 x 844) layouts tested: initial render, project filters, case-study navigation, skill search and details, all three themes, day/night switching, seven building destinations, tour progress, zoom, keyboard opening, dialog closing, and resume link markup. Mobile page width checked for horizontal overflow. No JavaScript errors occurred in these checks. The test environment blocked direct file and HTTP navigation, so the actual source HTML, CSS and JS were loaded inline into Chromium for rendering and interaction tests. Local URL navigation, actual PDF opening/download and persisted browser storage on the deployed site should be confirmed after extraction. The PDF was rendered and visually checked separately. Public hosting is not included.

@@ -1,20 +1,244 @@
-// Original isometric vector city. All buildings have keyboard-accessible destinations.
-const map=$('map'),NS='http://www.w3.org/2000/svg';function E(tag,a={},parent=map){const o=document.createElementNS(NS,tag);Object.entries(a).forEach(([k,v])=>o.setAttribute(k,v));parent.append(o);return o}const iso=(x,y,z=0)=>[455+(x-y)*65,165+(x+y)*31-z];function poly(points,attrs,p){return E('polygon',{points:points.map(q=>q.join(',')).join(' '),...attrs},p)}function plane(x,y,w,d,z,attrs,p){return poly([iso(x,y,z),iso(x+w,y,z),iso(x+w,y+d,z),iso(x,y+d,z)],attrs,p)}function line(a,b,attrs,p){return E('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],...attrs},p)}function cuboid(x,y,w,d,h,z,colors,p){const a=iso(x,y,z),b=iso(x+w,y,z),c=iso(x+w,y+d,z),e=iso(x,y+d,z),A=iso(x,y,z+h),B=iso(x+w,y,z+h),C=iso(x+w,y+d,z+h),D=iso(x,y+d,z+h);poly([b,c,C,B],{fill:colors[1],stroke:'#6d799477','stroke-width':.8},p);poly([e,c,C,D],{fill:colors[0],stroke:'#6d799477','stroke-width':.8},p);poly([A,B,C,D],{fill:colors[2],stroke:'#a0a7bd88','stroke-width':.8,class:'roof'},p)}
-// background stars and floating base
-for(let i=0;i<70;i++){let x=(i*149+37)%900,y=(i*83+12)%650;E('circle',{cx:x,cy:y,r:i%7===0?1.4:.65,fill:'#c3c7f5',opacity:.12+(i%4)*.08})}cuboid(-.5,-.5,7.5,8.5,18,-18,['#142337','#101b2e','#25394b'],map);plane(-.5,-.5,7.5,8.5,0,{fill:'url(#ground)',stroke:'#586479','stroke-width':1.5});
-// intersecting avenues with dashed markings
-function road(x,y,w,d){plane(x,y,w,d,1,{fill:'#202b41',stroke:'#8b809b','stroke-width':1.2});if(w>d){for(let i=x+.12;i<x+w-.2;i+=.55)line(iso(i,y+d/2,2),iso(Math.min(i+.27,x+w),y+d/2,2),{stroke:'#e2c4a1','stroke-width':1.4,opacity:.75})}else{for(let i=y+.1;i<y+d-.2;i+=.55)line(iso(x+w/2,i,2),iso(x+w/2,Math.min(i+.27,y+d),2),{stroke:'#e2c4a1','stroke-width':1.4,opacity:.75})}}road(-.35,2.15,7.1,.65);road(-.35,5.15,7.1,.6);road(3.1,-.35,.65,8.1);
-function tree(x,y){const [a,b]=iso(x,y,1);E('ellipse',{cx:a,cy:b+2,rx:12,ry:5,fill:'#081521',opacity:.65});line([a,b],[a,b-19],{stroke:'#7b6659','stroke-width':3});E('circle',{cx:a,cy:b-23,r:11,fill:'#203f48'});E('circle',{cx:a-4,cy:b-27,r:8,fill:'#365b5d'});E('circle',{cx:a+5,cy:b-19,r:7,fill:'#294952'})}function lamp(x,y){const [a,b]=iso(x,y,1);E('circle',{cx:a,cy:b-20,r:22,fill:'url(#warm)'});line([a,b],[a,b-22],{stroke:'#a3a2b3','stroke-width':1.5});E('circle',{cx:a,cy:b-23,r:3,fill:'#ffe1ad'})}[[.1,.1],[.25,1.85],[2.75,.1],[6.3,.3],[6.5,1.9],[.15,2.98],[2.7,3.05],[6.6,3.1],[.15,4.85],[6.6,4.8],[2.2,6.2],[.2,7.7],[6.65,6.8],[4.1,7.5],[2.7,7.6]].forEach(q=>tree(...q));[[.3,2.95],[2.8,2.95],[4.1,2.95],[6.5,2.95],[.2,5.95],[3.95,5.95],[6.4,5.95],[3,7.5]].forEach(q=>lamp(...q));
-function windows(b,g){let {x,y,w,d,h}=b;const count=Math.max(2,Math.floor(w*3));for(let f=0;f<Math.floor(h/23);f++){let z=13+f*23;if(z+11>h-14)continue;for(let i=0;i<count;i++){let a=x+.13+i*(w-.22)/count,ww=(w-.22)/count*.57;poly([iso(a,y+d,z),iso(a+ww,y+d,z),iso(a+ww,y+d,z+10),iso(a,y+d,z+10)],{fill:(i+f)%4===0?'#9cafff':'#ffda9b',opacity:(i+f)%5===0?.35:.88},g)}for(let i=0;i<Math.floor(d*3);i++){let a=y+.13+i*(d-.2)/Math.floor(d*3),dd=.15;poly([iso(x+w,a,z),iso(x+w,a+dd,z),iso(x+w,a+dd,z+10),iso(x+w,a,z+10)],{fill:(i+f)%3===0?'#b6a3ff':'#e1b77d',opacity:.7},g)}}}
-function draw(b){const {x,y,w,d,h,color,kind}=b;const g=E('g',{class:'building','data-building':b.id,role:'button',tabindex:'0','aria-label':b.title+' — open'},map);const center=iso(x+w/2,y+d/2);E('ellipse',{cx:center[0],cy:center[1],rx:106,ry:54,fill:'url(#glow)',class:'halo'},g);plane(x-.12,y-.12,w+.24,d+.24,2,{fill:'#566177',stroke:color,'stroke-width':.9},g);cuboid(x,y,w,d,h,3,['#4c506c','#303953','#74738d'],g);windows(b,g);cuboid(x-.04,y-.04,w+.08,d+.08,5,h+3,['#7a7199','#554f79','#9993b4'],g);if(kind==='tower'){cuboid(x+.4,y+.25,w-.8,d-.5,26,h+8,['#4b4c75','#353a60','#8a85ba'],g);let a=iso(x+w/2,y+d/2,h+34);line(a,[a[0],a[1]-27],{stroke:'#d4baff','stroke-width':2},g);E('circle',{cx:a[0],cy:a[1]-28,r:3,fill:'#ead2ff'},g)}if(kind==='home'||kind==='cafe'){const A=iso(x-.1,y-.1,h+8),B=iso(x+w+.1,y-.1,h+8),C=iso(x+w+.1,y+d+.1,h+8),D=iso(x-.1,y+d+.1,h+8),P=iso(x+w/2,y-.1,h+42),Q=iso(x+w/2,y+d+.1,h+42);poly([A,P,Q,D],{fill:kind==='home'?'#a66073':'#4c9b9a',stroke:color,'stroke-width':1},g);poly([B,P,Q,C],{fill:kind==='home'?'#764757':'#326f79',stroke:color,'stroke-width':1},g);poly([D,Q,C],{fill:'#b4a6a7',stroke:color,'stroke-width':1},g)}if(kind==='uni'){cuboid(x+.2,y+.22,w-.4,d-.44,12,h+8,['#8e7c69','#695f63','#b0a58b'],g);for(let i=0;i<4;i++){let a=iso(x+.25+i*(w-.5)/3,y+d+.015,6),t=iso(x+.25+i*(w-.5)/3,y+d+.015,h-22);line(a,t,{stroke:'#cbbba7','stroke-width':5},g)}}if(kind==='trophy'){let [a,c]=iso(x+w/2,y+d/2,h+12);E('circle',{cx:a,cy:c-15,r:48,fill:'url(#warm)'},g);E('path',{d:`M${a-15} ${c-39}h30v12q0 15 -11 18v8h9v4h-26v-4h9v-8q-11 -3 -11 -18z M${a-15} ${c-35}q-15 -2 -10 12q4 7 14 5 M${a+15} ${c-35}q15 -2 10 12q-4 7 -14 5`,fill:'#ffd783',stroke:'#f4b75f','stroke-width':2},g)}
-// Rooftop details make the destinations recognizable from above.
-if(b.id==='projects'){for(let i=0;i<3;i++){plane(x+.26+i*.57,y+.25,.43,.62,h+9,{fill:'#293e69',stroke:'#a3c9f5','stroke-width':1},g);line(iso(x+.26+i*.57,y+.55,h+10),iso(x+.69+i*.57,y+.55,h+10),{stroke:'#a3c9f5','stroke-width':.8},g)}}
-if(b.id==='skills'){cuboid(x+.25,y+.2,.7,.6,12,h+8,['#6b758a','#4b546d','#adc8ca'],g);let a=iso(x+.6,y+.5,h+22);E('circle',{cx:a[0],cy:a[1]-4,r:9,fill:'#b8a7ff',opacity:.65},g);line([a[0],a[1]+2],[a[0],a[1]-13],{stroke:'#e6d8fc','stroke-width':1.5},g)}
-if(kind==='home'||kind==='cafe'){cuboid(x+w*.7,y+.2,.22,.22,22,h+19,['#6c5260','#4b3b50','#be9a9f'],g)}
-let a=iso(x+.08,y+d+.035,h-17),c=iso(x+w-.08,y+d+.035,h-17);let mid=[(a[0]+c[0])/2,(a[1]+c[1])/2];const sg=E('g',{transform:`translate(${mid[0]} ${mid[1]}) rotate(25.5)`},g);let width=Math.max(72,b.label.length*7.2);E('rect',{x:-width/2,y:-12,width,height:20,rx:3,fill:'#1a1a36',stroke:color,'stroke-width':1.3},sg);let tx=E('text',{x:0,y:2,'text-anchor':'middle',fill:color,'font-family':'Arial','font-size':10.5,'font-weight':'700','letter-spacing':.5},sg);tx.textContent=b.label;g.addEventListener('click',()=>openDestination(b.id));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDestination(b.id)}})}
-buildings.slice().sort((a,b)=>(a.x+a.y+a.w+a.d)-(b.x+b.y+b.w+b.d)).forEach(draw);$('city-legend').innerHTML=buildings.map(b=>`<button data-destination="${b.id}"><span class="dot" style="background:${b.color}"></span>${b.title}</button>`).join('');
+// A single transform keeps both renders, the clickable outlines and their signs together.
+const world = (() => {
+  const map = $('map'),
+    scene = map.querySelector('.scene'),
+    viewport = map.parentElement;
+  const legend = $('city-legend'),
+    light = modal.querySelector('[data-light]');
+  const hint = $('map-hint'),
+    defaultHint = hint.textContent;
+  const pct = (value, total) => (value * 100) / total + '%';
+  const num = (i) => String(i + 1).padStart(2, '0');
 
-updateTour();setZoom(1);
+  scene.innerHTML = buildings
+    .map(
+      ({ id, title, points, detail, plate: [x, y, w, h] }) => `
+    <button class="landmark" data-building="${id}" data-destination="${id}" aria-description="${detail}" title="${detail}"
+      style="--x:${pct(x, 1536)};--y:${pct(y, 1024)};--w:${pct(w, 1536)};--h:${pct(h, 1024)}">
+      <svg viewBox="0 0 1536 1024" aria-hidden="true"><polygon points="${points}"/></svg>
+      <span class="plate">${title}</span>
+    </button>`,
+    )
+    .join('');
+  legend.innerHTML = buildings
+    .map(({ id, title }, i) => `<button data-destination="${id}"><span>${num(i)}</span>${title}</button>`)
+    .join('');
+  const signs = Array.from(scene.querySelectorAll('button'));
+  const opposite = (t) => (t === 'day' ? 'night' : 'day');
+  const images = {};
+  function loadCity(t, primary) {
+    if (images[t]) return;
+    const img = new Image(1536, 1024);
+    images[t] = img;
+    img.alt = '';
+    img.fetchPriority = primary ? 'high' : 'low';
+    img.onload = img.onerror = () => {
+      updateLight();
+      if (primary) loadCity(opposite(t), false);
+    };
+    img.sizes = '(max-width: 950px) 100vw, 66vw';
+    img.srcset = `assets/world/city-${t}-sm.webp 900w, assets/world/city-${t}.webp 1536w`;
+    img.src = `assets/world/city-${t}.webp`;
+    scene.prepend(img);
+  }
+  function updateLight() {
+    const day = timeOfDay === 'day';
+    modal.classList.toggle('after-dark', !day);
+    light.textContent = day ? '☾ Night' : '☀ Day';
+    light.title = 'Switch to ' + opposite(timeOfDay);
+    if (mode !== 'city') return;
+    const current = images[timeOfDay],
+      other = images[opposite(timeOfDay)];
+    const visible = current?.naturalWidth ? current : other;
+    for (const img of Object.values(images)) img.classList.toggle('visible', img === visible);
+    const failed =
+      Object.values(images).length === 2 && Object.values(images).every((i) => i.complete && !i.naturalWidth);
+    viewport.classList.toggle('failed', failed);
+    viewport.querySelector('.map-error').hidden = !failed;
+  }
+  function enter() {
+    loadCity(timeOfDay, true);
+    updateLight();
+  }
+  if (mode === 'city') enter();
+  document.addEventListener('enter-city', enter);
+  document.addEventListener('city-light', updateLight);
+  light.onclick = () => setDay(opposite(timeOfDay));
 
-// Ambient sky elements are decorative and never intercept building interactions.
-const sky=E('g',{class:'city-sky','aria-hidden':'true','pointer-events':'none'},map);E('circle',{cx:790,cy:75,r:30,fill:'#e0ddff',class:'moon-disc'},sky);E('circle',{cx:805,cy:65,r:29,fill:'#1d2443',class:'moon-cut'},sky);E('circle',{cx:790,cy:75,r:33,fill:'#ffe2a0',class:'sun-disc'},sky);map.insertBefore(sky,map.children[1]);
+  let x = 0,
+    y = 0;
+  const clamp = (n, bound) => Math.min(bound, Math.max(-bound, n));
+  function setZoom(value, dx = x, dy = y) {
+    zoom = Math.min(3, Math.max(1, value));
+    x = clamp(dx, (viewport.clientWidth * (zoom - 1)) / 2);
+    y = clamp(dy, (viewport.clientHeight * (zoom - 1)) / 2);
+    map.style.transform = `translate(${x}px,${y}px) scale(${zoom})`;
+    viewport.classList.toggle('magnified', zoom > 1);
+    document.querySelector('[data-zoom=reset]').textContent = +zoom.toFixed(2) + '×';
+    document.querySelector('[data-zoom=out]').disabled = zoom <= 1;
+    document.querySelector('[data-zoom=in]').disabled = zoom >= 3;
+    hint.textContent =
+      zoom > 1 ? 'Drag to pan or use arrow keys on a landmark. Tap the scale to reset.' : defaultHint;
+  }
+  window.addEventListener('resize', () => setZoom(zoom));
+  function frame(i) {
+    const [a, b] = buildings[i].plate;
+    if (zoom > 1)
+      setZoom(
+        zoom,
+        (0.5 - a / 1536) * viewport.clientWidth * zoom,
+        (0.5 - b / 1024) * viewport.clientHeight * zoom,
+      );
+  }
+  signs.forEach((button, i) => {
+    button.onfocus = () => {
+      if (button.matches(':focus-visible') && !modal.open) frame(i);
+    };
+    const item = legend.children[i];
+    for (const ev of ['pointerenter', 'focus']) item.addEventListener(ev, () => button.classList.add('lit'));
+    for (const ev of ['pointerleave', 'blur'])
+      item.addEventListener(ev, () => button.classList.remove('lit'));
+  });
+  viewport.onkeydown = (e) => {
+    const delta = { ArrowLeft: [40, 0], ArrowRight: [-40, 0], ArrowUp: [0, 40], ArrowDown: [0, -40] }[e.key];
+    if (delta && zoom > 1) {
+      e.preventDefault();
+      setZoom(zoom, x + delta[0], y + delta[1]);
+    }
+  };
+
+  // At 1× leave single-finger vertical scrolling to the page. Capture only a real drag.
+  const pointers = new Map();
+  let moved = false,
+    start;
+  function gesture() {
+    const [a, b = a] = pointers.values(),
+      r = viewport.getBoundingClientRect();
+    return {
+      cx: (a.clientX + b.clientX - r.left - r.right) / 2,
+      cy: (a.clientY + b.clientY - r.top - r.bottom) / 2,
+      distance: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY),
+    };
+  }
+  function begin() {
+    start = { ...gesture(), zoom, x, y };
+  }
+  viewport.onpointerdown = (e) => {
+    if (e.button !== 0 || pointers.size >= 2) return;
+    if (!pointers.size) moved = false;
+    pointers.set(e.pointerId, e);
+    begin();
+  };
+  viewport.onpointermove = (e) => {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, e);
+    if (pointers.size === 1 && zoom === 1) return;
+    const { cx, cy, distance } = gesture();
+    if (!moved && Math.hypot(cx - start.cx, cy - start.cy, distance - start.distance) < 5) return;
+    moved = true;
+    viewport.setPointerCapture(e.pointerId);
+    viewport.classList.add('dragging');
+    const z = Math.min(3, Math.max(1, start.zoom * (start.distance ? distance / start.distance : 1)));
+    setZoom(z, cx - ((start.cx - start.x) * z) / start.zoom, cy - ((start.cy - start.y) * z) / start.zoom);
+  };
+  function release(e) {
+    if (!pointers.delete(e.pointerId)) return;
+    if (pointers.size) begin();
+    else viewport.classList.remove('dragging');
+  }
+  viewport.onpointerup = viewport.onpointercancel = release;
+  viewport.addEventListener('pointerleave', (e) => {
+    if (!viewport.hasPointerCapture(e.pointerId)) release(e);
+  });
+  viewport.addEventListener(
+    'click',
+    (e) => {
+      if (moved && e.detail) e.stopPropagation();
+    },
+    true,
+  );
+
+  function house() {
+    return `<div class="home-view">
+      <div class="house">
+        <img src="assets/world/my-home-six-rooms.webp" width="1199" height="1312"
+          srcset="assets/world/my-home-six-rooms-sm.webp 600w, assets/world/my-home-six-rooms.webp 1199w"
+          sizes="(max-width: 700px) 90vw, 490px" alt="Cottage cutaway with three floors of paired rooms, from the library to the learning corner">
+        ${rooms
+          .map(
+            (
+              { title, rect: [a, b, w, h] },
+              i,
+            ) => `<button data-room="${i}" aria-label="${title}" aria-pressed="false"
+          style="left:${pct(a, 1199)};top:${pct(b, 1312)};width:${pct(w, 1199)};height:${pct(h, 1312)}">
+          <span>${title}</span></button>`,
+          )
+          .join('')}
+      </div>
+      <div class="room-guide">
+        <div class="eyebrow">Inside the cottage</div>
+        <p>A quiet little space for the things that make me, me.</p>
+        <div class="room-list" role="group" aria-label="Choose a room">
+          ${rooms.map(({ title }, i) => `<button data-room="${i}" aria-pressed="false"><span>${num(i)}</span>${title}</button>`).join('')}
+        </div>
+        <section class="room-card" hidden>
+          <div aria-live="polite" class="room-text"></div>
+          <div class="room-controls">
+            <button data-step="-1">← Previous</button>
+            <button data-step="1">Next →</button>
+          </div>
+          <button class="text-button" data-home>Back to home</button>
+        </section>
+      </div>
+    </div>`;
+  }
+  let selected = 0,
+    origin;
+  function chooseRoom(i, trigger) {
+    const card = modal.querySelector('.room-card');
+    if (trigger) origin = trigger;
+    selected = (i + rooms.length) % rooms.length;
+    const { label, title, description } = rooms[selected];
+    modal
+      .querySelectorAll('[data-room]')
+      .forEach((b) => b.setAttribute('aria-pressed', +b.dataset.room === selected));
+    card.hidden = false;
+    card.querySelector('.room-text').innerHTML =
+      `<div class="eyebrow">${label}</div><h3 tabindex="-1">${title}</h3><p>${description}</p>`;
+    if (trigger) card.querySelector('h3').focus({ preventScroll: true });
+    card.scrollIntoView({ block: 'nearest' });
+  }
+  modal.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.room !== undefined) chooseRoom(+b.dataset.room, b);
+    if (b.dataset.step) chooseRoom(selected + Number(b.dataset.step));
+    if (b.hasAttribute('data-home')) {
+      modal.querySelector('.room-card').hidden = true;
+      modal.querySelectorAll('[data-room]').forEach((el) => el.setAttribute('aria-pressed', false));
+      origin.focus({ preventScroll: true });
+      modal.scrollTop = 0;
+    }
+  });
+  function clearFocus() {
+    scene.classList.remove('approach');
+    signs.forEach((b) => b.classList.remove('selected'));
+  }
+  modal.addEventListener('close', clearFocus);
+  function detail(place, html) {
+    clearFocus();
+    const i = buildings.indexOf(place);
+    const [a, b] = place.plate;
+    signs[i].classList.add('selected');
+    scene.style.transformOrigin = pct(a, 1536) + ' ' + pct(b, 1024);
+    scene.classList.add('approach');
+    if (place.id === 'home') return house();
+    return `<div class="place-header">
+      <img src="assets/world/${place.image}.webp" alt="" width="520" height="520">
+      <div><div class="eyebrow">Stop ${num(i)} / 07</div><h3>${place.detail}</h3></div>
+    </div>${html}`;
+  }
+  updateTour();
+  setZoom(1);
+  return { setZoom, detail };
+})();

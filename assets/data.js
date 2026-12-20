@@ -4,4 +4,30 @@ const jobs=[{date:'Dec 2025 – Present',name:'Data Operations Analyst',org:'Nie
 const education=[{date:'Oct 2022 – Jun 2025',name:'Bachelor of Computer Applications',org:'Vivekananda Institute of Professional Studies, Delhi',items:['CGPA: 9.48']},{date:'Apr 2021 – Mar 2022',name:'CBSE Senior Secondary · Science (Non-Medical)',org:'Jaspal Kaur Public School, Delhi',items:['86.8%']},{date:'Apr 2019 – Mar 2020',name:'CBSE Secondary Education',org:'Jaspal Kaur Public School, Delhi',items:['93.6%']}];
 const skills=[['Data & analytics',['Data validation','EDA','Trend analysis','Segmentation','Statistics','Excel (PivotTables, VLOOKUP)','Power BI','Tableau','Pandas','NumPy','Matplotlib','Seaborn']],['AI & machine learning',['Scikit-learn','Random Forest','LSTM','ResNet18','NLP','Computer vision']],['Software development',['Python','JavaScript','Java','SQL','PHP','Flask','HTML','CSS','MySQL','Responsive design','API integration']],['Tools & professional skills',['Git','VS Code','Google Colab','WordPress','cPanel','Google Analytics','Meta Business Suite','Canva','PowerPoint','Communication','Project management','Teamwork','Problem solving','Analytical thinking','Attention to detail']]];
 const certs=[['Human-Computer Interaction','NPTEL · IIIT Delhi','Top 1%'],['Joy of Computing with Python','NPTEL · IIT Madras','Top 5%'],['Privacy & Security in Online Media','NPTEL · IIIT Hyderabad','Elite + Silver'],['Computer Vision and Image Processing','NPTEL · IIT Guwahati','Elite'],['Gen AI Exchange Program','Google Cloud',''],['AI Bootcamp (Machine Learning)','IBM SkillsBuild',''],['Natural Language Processing','NPTEL · IIT Kharagpur',''],['Ethical Hacking','NPTEL · IIT Kharagpur',''],['Google Analytics','Google','']];
-const buildings=[{id:'projects',label:'PROJECTS',title:'Project Innovation Lab',color:'#d6a6ff',x:1,y:0,w:2.3,d:1.55,h:117,kind:'lab'},{id:'experience',label:'EXPERIENCE',title:'Career Tower',color:'#85b7ff',x:4.1,y:0.1,w:1.6,d:1.55,h:174,kind:'tower'},{id:'education',label:'UNIVERSITY',title:'University Campus',color:'#f5cb8d',x:.05,y:3.1,w:2.15,d:1.65,h:91,kind:'uni'},{id:'skills',label:'SKILLS',title:'Skills Studio',color:'#b8a7ff',x:4.4,y:3.1,w:1.65,d:1.45,h:82,kind:'lab'},{id:'achievements',label:'HALL OF FAME',title:'Hall of Fame',color:'#ffd284',x:2.45,y:4.4,w:1.65,d:1.55,h:68,kind:'trophy'},{id:'home',label:'MY HOME',title:'The Cosy Home',color:'#f2a9a5',x:.05,y:6,w:1.7,d:1.4,h:55,kind:'home'},{id:'contact',label:'CONTACT',title:'Connection Café',color:'#85dccf',x:4.5,y:6,w:1.65,d:1.4,h:55,kind:'cafe'}];
+// Each silhouette and plaque [centre x, centre y, width, height] shares the 1536 × 1024 map viewBox.
+const buildings = [
+  {id:'projects',title:'Project Innovation Lab',detail:'Four project case studies',image:'project-innovation-lab',
+   plate:[514,310,144,52], points:'317,292 317,220 339,219 339,166 353,163 353,141 400,134 400,123 589,94 626,121 718,132 718,240 670,269 612,307 587,330 440,319 370,285'},
+  {id:'experience',title:'Career Tower',detail:'Work experience',image:'career-tower',
+   plate:[1070,319,154,47], points:'945,305 945,52 991,49 991,22 1053,14 1123,20 1123,72 1189,78 1189,123 1253,130 1253,181 1290,183 1290,298 1160,341 990,340'},
+  {id:'education',title:'University Campus',detail:'Education and academic results',image:'university-campus',
+   plate:[260,545,144,54], points:'75,524 68,379 104,358 104,339 141,304 159,305 157,236 172,230 178,205 204,159 235,203 255,236 251,306 372,285 439,315 435,353 505,364 535,385 529,464 461,479 391,464 328,511 187,549'},
+  {id:'achievements',title:'Hall of Fame',detail:'Awards and certifications',image:'hall-of-fame',
+   plate:[778,552,173,47], points:'564,471 564,347 608,326 608,302 651,285 679,254 735,228 755,217 755,208 798,208 798,220 867,250 903,281 945,305 945,326 988,347 988,473 863,503 844,530 703,530 694,500'},
+  {id:'skills',title:'Skills Studio',detail:'Technical and professional skills',image:'skills-studio',
+   plate:[1228,533,158,45], points:'1082,486 1082,372 1272,305 1286,327 1334,316 1353,344 1400,329 1419,356 1462,347 1492,386 1492,511 1360,556 1300,539 1150,507'},
+  {id:'home',title:'My Home',detail:'Six rooms of personal interests',image:'my-home-six-rooms',
+   plate:[591,817,152,52], points:'320,749 320,603 309,594 334,572 334,515 373,515 373,544 458,503 497,508 527,546 597,548 634,588 620,593 620,652 660,668 654,770 576,793 426,787'},
+  {id:'contact',title:'Contact Café',detail:'Contact and general resume',image:'contact-cafe',
+   plate:[1032,808,178,52], points:'989,628 1011,596 1012,565 1094,530 1150,538 1170,555 1286,573 1291,738 1198,781 1135,778 980,816 881,793 881,745 1004,707 1004,640'}
+];
+
+// Window rectangles [x, y, width, height] on the 1199 × 1312 cutaway.
+const rooms = [
+  {"label":"01 / Bookshelf","title":"Reading","description":"Making room for new ideas and different perspectives.","rect":[280,267,382,218]},
+  {"label":"02 / Writing desk","title":"Creative writing","description":"A place for imagination, expression and storytelling.","rect":[686,267,359,218]},
+  {"label":"03 / Record player","title":"Music","description":"A soundtrack for everyday life.","rect":[280,510,382,210]},
+  {"label":"04 / Travel wall","title":"Travelling","description":"Exploring places and collecting new perspectives.","rect":[686,510,359,210]},
+  {"label":"05 / Studio","title":"Design","description":"Finding beauty in thoughtful, useful experiences.","rect":[280,744,382,211]},
+  {"label":"06 / Learning corner","title":"Learning","description":"Staying curious and discovering something new.","rect":[686,744,359,211]}
+];
