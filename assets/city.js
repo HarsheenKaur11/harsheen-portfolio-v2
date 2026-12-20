@@ -24,6 +24,46 @@ const world = (() => {
     .map(({ id, title }, i) => `<button data-destination="${id}"><span>${num(i)}</span>${title}</button>`)
     .join('');
   const signs = Array.from(scene.querySelectorAll('button'));
+  const cast = mountResidents(scene);
+  const startTour = $('start-tour'),
+    guideBar = $('guide-bar'),
+    nextButton = $('next-stop');
+  let guiding = false;
+  function nextStop() {
+    return guiding && buildings.find((place) => !visited.has(place.id));
+  }
+  function updateGuide() {
+    if (!visited.size) guiding = false;
+    const next = nextStop();
+    if (!next) guiding = false;
+    guideBar.hidden = !guiding;
+    cast.guide(guiding);
+    signs.forEach((sign) => sign.classList.toggle('suggested', sign.dataset.building === next?.id));
+    if (next) {
+      nextButton.textContent = 'Next · ' + next.title + ' →';
+      startTour.textContent = 'Continue tour →';
+    } else {
+      startTour.textContent = 'Start exploring →';
+    }
+  }
+  startTour.onclick = () => {
+    guiding = true;
+    const first = nextStop() || buildings[0];
+    openDestination(first.id);
+  };
+  nextButton.onclick = () => {
+    const next = nextStop();
+    if (next) openDestination(next.id);
+  };
+  $('skip-tour').onclick = () => {
+    guiding = false;
+    updateGuide();
+    startTour.focus({ preventScroll: true });
+  };
+  document.addEventListener('tour-progress', updateGuide);
+  modal.addEventListener('close', () => {
+    if (mode === 'city' && lastFocus === nextButton && guideBar.hidden) startTour.focus();
+  });
   const opposite = (t) => (t === 'day' ? 'night' : 'day');
   const images = {};
   function loadCity(t, primary) {
@@ -51,6 +91,7 @@ const world = (() => {
       other = images[opposite(timeOfDay)];
     const visible = current?.naturalWidth ? current : other;
     for (const img of Object.values(images)) img.classList.toggle('visible', img === visible);
+    if (visible?.naturalWidth) cast.start();
     const failed =
       Object.values(images).length === 2 && Object.values(images).every((i) => i.complete && !i.naturalWidth);
     viewport.classList.toggle('failed', failed);
@@ -240,5 +281,5 @@ const world = (() => {
   }
   updateTour();
   setZoom(1);
-  return { setZoom, detail };
+  return { setZoom, detail, nextStop };
 })();

@@ -22,7 +22,7 @@
       <h1>Welcome to <em>Harsheen’s World.</em></h1>
       <p>A small city with a big curiosity. Wander through my professional journey, discover my projects, and visit the cosy corner where my interests live.</p>
       <div class="actions">
-        <button class="btn solid" data-destination="projects">Start exploring →</button>
+        <button class="btn solid" id="start-tour">Start exploring →</button>
         <button class="btn" data-back>View portfolio</button>
       </div>
     </div>
@@ -37,6 +37,7 @@
         <div class="switch" role="group" aria-label="City time of day">
           <button data-time="day">☀ Day</button><button data-time="night">☾ Night</button>
         </div>
+        <button id="ambience" type="button">Pause ambience</button>
         <div class="zoom-controls" role="group" aria-label="Map zoom">
           <button data-zoom="out" aria-label="Zoom out">−</button>
           <button data-zoom="reset" aria-label="Reset map zoom and position" title="Reset map zoom and position">1×</button>
@@ -51,6 +52,7 @@
         <button data-reset-tour class="text-button">Reset tour</button>
         <progress id="city-progress" aria-label="Places explored" value="0" max="7"></progress>
       </div>
+      <div id="guide-bar" hidden><button id="next-stop"></button><button id="skip-tour" class="text-button">Skip tour</button></div>
       <div id="city-legend"></div>
     </section>
   </main>
@@ -58,4 +60,4 @@
 <dialog class="modal" id="modal" aria-labelledby="modal-title"><div class="modal-top"><h2 id="modal-title"></h2><button data-light hidden></button><button class="close" aria-label="Close dialog">×</button></div><div class="modal-body" id="modal-body"></div><div class="modal-footer" id="modal-footer" hidden></div></dialog>
 <template id="themes-content"><p>Choose a professional palette. Your preference stays on this device when browser storage is available.</p><div class="theme-options"><button data-theme="editorial"><span class="theme-sample editorial"></span><b>Editorial Bloom</b><small>Ivory · plum · coral</small></button><button data-theme="sage"><span class="theme-sample sage"></span><b>Botanical Studio</b><small>Sage · cream · forest</small></button><button data-theme="midnight"><span class="theme-sample midnight"></span><b>Midnight Tech</b><small>Navy · lavender · mint</small></button></div></template>
 <template id="resumes-content"><div class="resume-feature"><div class="resume-cover"><span>HK</span><strong>Harsheen Kaur</strong><small>Data · AI · Software</small><i></i><i></i><i></i></div><div><div class="eyebrow">Consolidated · General resume</div><h3>One resume, a complete picture.</h3><p>Professional experience, technical projects, education, skills and certifications in one concise document.</p><div class="actions"><a class="btn solid" href="resumes/Harsheen_Kaur_General_Resume.pdf" target="_blank" rel="noopener">View PDF ↗</a><a class="btn" href="resumes/Harsheen_Kaur_General_Resume.pdf" download>Download PDF ↓</a></div></div></div></template>
-<script src="assets/data.js"></script><script src="assets/app.js"></script><script src="assets/city.js"></script><div class="toast" id="toast" role="status" hidden></div></body></html>
+<script src="assets/data.js"></script><script src="assets/app.js"></script><script src="assets/residents.js"></script><script src="assets/city.js"></script><div class="toast" id="toast" role="status" hidden></div></body></html>

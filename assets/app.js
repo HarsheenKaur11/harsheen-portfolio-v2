@@ -80,14 +80,14 @@ function showModal(id){
   if(id==='projects')resetProjectView($('modal-body'));
 }
 function destinationFooter(id){
-  const next=buildings[(buildings.findIndex(b=>b.id===id)+1)%buildings.length];
+  const next=world.nextStop()||buildings[(buildings.findIndex(b=>b.id===id)+1)%buildings.length];
   return `<button class="btn" data-close>← Back to neighbourhood</button><button class="btn solid" data-destination="${next.id}">Next: ${next.title} →</button>`;
 }
 function openProject(i){let back=modal.open&&(modalContext==='projects'||modalContext==='project-from-city');modalContext=back?'project-from-city':'project';renderModal(projects[i].n,projectCase(i),`<button class="btn" ${back?'data-open="projects"':'data-close'}>← All projects</button><button class="btn solid" data-project="${(i+1)%projects.length}">Next project →</button>`)}
 function setMode(m){mode=m;document.querySelector('.skip').href=m==='city'?'#neighbourhood':'#main';if(m==='city')document.dispatchEvent(new Event('enter-city'));$('professional').classList.toggle('hidden',m==='city');$('city').classList.toggle('active',m==='city');if(modal.open)modal.close();window.scrollTo(0,0);let f=m==='city'?$('city').querySelector('h1'):$('main');f.setAttribute('tabindex','-1');f.focus({preventScroll:true})}
 function navigate(m){history.pushState(null,'',m==='city'?'#city':'#portfolio');setMode(m)}
 let visited=new Set();try{visited=new Set(JSON.parse(store.get('hk-visited','[]')))}catch{};
-function updateTour(){let count=buildings.filter(b=>visited.has(b.id)).length;$('city-count').textContent=`${count} of 7 explored${count===7?' · Tour complete!':''}`;$('city-progress').value=count;document.querySelectorAll('[data-destination]').forEach(b=>{if(b.closest('#city-legend'))b.classList.toggle('visited',visited.has(b.dataset.destination))});document.querySelectorAll('[data-building]').forEach(b=>b.classList.toggle('visited',visited.has(b.dataset.building)));store.set('hk-visited',JSON.stringify([...visited]))}
+function updateTour(){let count=buildings.filter(b=>visited.has(b.id)).length;$('city-count').textContent=`${count} of 7 explored${count===7?' · Tour complete!':''}`;$('city-progress').value=count;document.querySelectorAll('[data-destination]').forEach(b=>{if(b.closest('#city-legend'))b.classList.toggle('visited',visited.has(b.dataset.destination))});document.querySelectorAll('[data-building]').forEach(b=>b.classList.toggle('visited',visited.has(b.dataset.building)));store.set('hk-visited',JSON.stringify([...visited]));document.dispatchEvent(new Event('tour-progress'))}
 function openDestination(id){visited.add(id);updateTour();showModal(id)}
 let timeOfDay=store.get('hk-city-time','day');let zoom=1;
 function setDay(t){timeOfDay=t==='day'?'day':'night';$('city').classList.toggle('day',timeOfDay==='day');document.querySelectorAll('[data-time]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.time===timeOfDay)));store.set('hk-city-time',timeOfDay);document.dispatchEvent(new Event('city-light'))}

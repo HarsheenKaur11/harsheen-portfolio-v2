@@ -28,11 +28,19 @@ assets/data.js                    Profile, projects, jobs, skills, education, aw
 assets/app.js                     Rendering, project case studies, filters, SVG skill icons, dialogs, settings
 assets/city.js                    Landmark and room navigation, camera and lighting
 assets/world.css                  Responsive neighbourhood and detail views
+assets/residents.js               Clay residents, paths and ambience controls
+assets/world/residents/           Transparent WebP cutouts
 assets/world/                     Local WebP maps, landmark renders and six-room cutaway
 resumes/Harsheen_Kaur_General_Resume.pdf
 resumes/Harsheen_Kaur_General_Resume.md
 AGENTS.md                         Scope and guardrails for Antigravity
 ```
+
+## Living neighbourhood
+
+Use **Start exploring** to open the first unvisited landmark. The guide highlights the next stop on the map. **Skip tour** leaves saved progress intact, while **Reset tour** clears it. Direct selection always works.
+
+Eight supplied single-pose clay cutouts share the map’s coordinate system. Movement follows authored paths with pauses, a small step effect and direction changes. The guide travels along the entrance path. The seated café visitor stays still. Night slows activity, and **Pause ambience** saves a local preference. System reduced motion keeps the residents still. Movement also stops while a detail is open or the map is out of view.
 
 ## Content and publication notes
 
