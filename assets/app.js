@@ -13,9 +13,17 @@ const projectDetails=[
   extension:'In a separate experiment, I compared five regression models using mean squared error and R². I used Gradient Boosting and SciPy to explore how changing fertilizer and pesticide inputs affected estimated yield for a given crop, temperature and rainfall. These estimates would need field validation before anyone could use them to guide farm decisions.',
   flow:['Weather observations','Data preparation','Four classifiers','Test accuracy']},
  {key:'web',color:'peach',label:'04 / Web development',headline:'Building a complete shopping experience.',challenge:'Create a responsive mock storefront with product discovery, account registration and feedback.',approach:'Developed the front end in HTML, CSS and JavaScript; implemented PHP and MySQL for server-side logic, form validation and data storage.',result:'A responsive full-stack mock e-commerce website with product browsing, registration and feedback pages.',flow:['Browse products','Registration','PHP validation','MySQL storage']},
+ {key:'web',
+  color:'violet',
+  label:'05 / Mini games',
+  headline:'How do you turn a Python exercise into a game?',
+  challenge:'My first versions used Python notebook prompts. I wanted people to play on a phone or laptop, see the result of each move and start a new round without running any code.',
+  approach:'I built the games using the Python skills I learned in my course. In Hangman, I used loops and lists to reveal every matching letter. In Blackjack, I wrote functions to score each hand and decide when an ace should count as one. I adapted those rules to JavaScript and added HTML controls and CSS animations for the browser.',
+  result:'Players can choose from eight games, play without installing Python and open the original notebook for each game to see where its logic began.',
+  flow:['Python notebooks','Game rules','Browser controls','Animated feedback']},
  {key:'ai data',
   color:'green',
-  label:'05 / Air quality',
+  label:'06 / Air quality',
   headline:'When is a better time to go for a walk?',
   challenge:'A single air quality reading tells you little about how conditions might change between a morning walk and an evening commute.',
   approach:'I paired hourly PM2.5 and PM10 forecasts with local weather and plotted them together. People can compare time slots for an activity and build a schedule around their routine.',
@@ -23,7 +31,7 @@ const projectDetails=[
   flow:['Select a city','Check forecasts','Compare hours','Plan activities']},
  {key:'ai web',
   color:'violet',
-  label:'06 / Event planning',
+  label:'07 / Event planning',
   headline:'From an event idea to a working budget.',
   challenge:'When quotes, deadlines and payments live in different places, it is easy to miss what a new booking does to the budget.',
   approach:'I used Gemini to draft an editable plan from a short event brief. The dashboard brings vendor details, expenses and upcoming tasks together on one timeline.',
@@ -31,7 +39,7 @@ const projectDetails=[
   flow:['Describe event','Edit plan','Add expenses','Track tasks']},
  {key:'ai web',
   color:'peach',
-  label:'07 / Accessibility',
+  label:'08 / Accessibility',
   headline:'What does this message mean, and what can I do next?',
   challenge:'Small print, unfamiliar terms and urgent requests can make it difficult for older adults to decide how to respond to a message.',
   approach:'I combined voice and text input with adjustable text size and support for English, Hindi and Punjabi. The assistant explains notices in plain language and breaks common tasks into steps.',
@@ -39,7 +47,7 @@ const projectDetails=[
   flow:['Choose language','Speak or type','Read explanation','Follow steps']}
 ];
 function demoLink(p) {
-  return p.demo ? `<a class="demo-link" href="${p.demo}" target="_blank" rel="noopener" aria-label="Try ${p.n} live (opens in a new tab)">Try live demo ↗</a>` : '';
+  return p.demo ? `<a class="demo-link" href="${p.demo}" target="_blank" rel="noopener" aria-label="${p.demoLabel || `Try ${p.n} live`} (opens in a new tab)">${p.demoLabel || 'Try live demo'} ↗</a>` : '';
 }
 function projectImage(p) {
   return `<img class="project-shot" src="${p.screenshot}" alt="${p.alt}" width="1920" height="963" loading="lazy">`;
@@ -69,10 +77,7 @@ function projectAt(i, inCity) {
   return inCity && p.city ? [p.city,d.city] : [p,d];
 }
 function projectGallery(inCity=false){
-  return `<div class="filter-bar" aria-label="Filter projects">${[['all','All projects'],['ai','AI / ML'],['data','Data analytics'],['web','Web development'],['games','Mini Games']].map(([k,t])=>`<button data-project-filter="${k}" aria-pressed="${k==='all'}">${t}</button>`).join('')}<span class="filter-count" aria-live="polite">${projects.length} projects</span></div><div class="project-grid">${projects.map((_,i)=>{const [p,d]=projectAt(i,inCity);return `<article ${p.id ? `id="${p.id}" ` : ''}class="project-card${p.scores ? ' chart-project' : ''}" data-category="${d.key}"><button class="${p.screenshot || p.scores ? 'project-preview' : 'project-art '+d.color}" data-project="${i}" aria-label="Read ${p.n} case study">${p.scores ? weatherChart(p.scores) : p.screenshot ? projectImage(p) : `<span class="mock-tag">ILLUSTRATIVE UI CONCEPT</span>${d.fig}`}</button><div class="project-info"><div class="eyebrow">${d.label}</div><h3>${p.n}</h3><p>${p.demo || p.scores ? p.desc : d.headline}</p><div class="project-metric">${p.metric}</div>${chips(p.tags.slice(0,4))}${projectResources(p)}<div class="project-links">${demoLink(p)}<button class="case-link" data-project="${i}">Explore case study <span>↗</span></button></div></div></article>`}).join('')}</div>
-    <div class="mini-games" hidden>
-      <p>Play browser versions of my <a href="https://github.com/HarsheenKaur11/100-projects-course" target="_blank" rel="noopener">Python course exercises ↗</a>. Each game links to its original notebook.</p>
-    </div>`;}
+  return `<div class="filter-bar" aria-label="Filter projects">${[['all','All projects'],['ai','AI / ML'],['data','Data analytics'],['web','Web development']].map(([k,t])=>`<button data-project-filter="${k}" aria-pressed="${k==='all'}">${t}</button>`).join('')}<span class="filter-count" aria-live="polite">${projects.length} projects</span></div><div class="project-grid">${projects.map((_,i)=>{const [p,d]=projectAt(i,inCity);return `<article ${p.id ? `id="${p.id}" ` : ''}class="project-card${p.scores ? ' chart-project' : ''}" data-category="${d.key}"><button class="${p.screenshot || p.scores ? 'project-preview' : 'project-art '+d.color}" data-project="${i}" aria-label="Read ${p.n} case study">${p.scores ? weatherChart(p.scores) : p.screenshot ? projectImage(p) : `<span class="mock-tag">ILLUSTRATIVE UI CONCEPT</span>${d.fig}`}</button><div class="project-info"><div class="eyebrow">${d.label}</div><h3>${p.n}</h3><p>${p.demo || p.scores ? p.desc : d.headline}</p><div class="project-metric">${p.metric}</div>${chips(p.tags.slice(0,4))}${projectResources(p)}<div class="project-links">${demoLink(p)}<button class="case-link" data-project="${i}">Explore case study <span>↗</span></button></div></div></article>`}).join('')}</div>`;}
 function projectCase(i){const [p,d]=projectAt(i,mode==='city');return `<div class="case-hero ${d.color}"><div class="eyebrow">${d.label}</div><h3>${d.headline}</h3><div class="case-metric">${p.metric}</div></div><div class="case-content">${projectResources(p)}${p.demo ? `<div class="demo-summary"><p>${p.desc}</p>${demoLink(p)}</div>` : ''}${p.screenshot ? projectImage(p) : ''}<h3>Challenge</h3><p>${d.challenge}</p><h3>Approach</h3><p>${d.approach}</p><div class="flow-steps">${d.flow.map((s,i)=>`<div><small>0${i+1}</small>${s}</div>`).join('')}</div>${p.scores ? weatherChart(p.scores) : ''}<h3>Outcome</h3><p>${d.result}</p>${d.extension ? `<h3>Crop yield experiment</h3><p>${d.extension}</p>` : ''}<h3>Technology stack</h3>${chips(p.tags)}${p.demo || p.scores ? '' : '<p class="small muted">Case study based on the supplied resumes. No repository, original screenshot or deployed demo was provided.</p>'}</div>`}
 const skillNotes={PowerPoint:'Presentation and communication tool included in the data analyst resume.', 'Power BI':'Business intelligence and dashboarding tool listed in the resumes.',Tableau:'Visual analytics and dashboarding tool listed in the resumes.', 'Data validation':'Retail and consumer data quality checks at NielsenIQ.', Excel:'PivotTables, VLOOKUP and structured quality checks in retail and consumer data.',Python:'Data analysis, machine learning and Flask application development.',HTML:'Structure for responsive web applications.',CSS:'Styling and responsive layouts for web interfaces.',JavaScript:'Interactive web interfaces and client-side behavior.',Flask:'Back-end web applications serving models and data dashboards.',Pandas:'Data preparation, exploratory analysis and processing.',NumPy:'Numerical processing for analytical workflows.','Scikit-learn':'Random Forest and applied machine learning.',MySQL:'Relational storage and PHP-backed form workflows.',LSTM:'Sequence-based text classification in FactShield.',ResNet18:'Image-based deepfake detection in FactShield.','Random Forest':'Stock-direction prediction in StockMinds.','Data validation':'Product coding and retail data quality checks at NielsenIQ.'};
 const skillIcons={
@@ -163,23 +168,15 @@ let timeOfDay=store.get('hk-city-time','day');let zoom=1;
 function setDay(t){timeOfDay=t==='day'?'day':'night';$('city').classList.toggle('day',timeOfDay==='day');document.querySelectorAll('[data-time]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.time===timeOfDay)));store.set('hk-city-time',timeOfDay);document.dispatchEvent(new Event('city-light'))}
 function setTheme(t){if(!['editorial','sage','midnight'].includes(t))t='editorial';document.documentElement.dataset.theme=t;store.set('hk-theme',t)}
 function filterProjects(root,key){
-  const games = root.querySelector('.mini-games');
-  const playing = key==='games';
   root.querySelectorAll('[data-project-filter]').forEach(b=>{
     b.setAttribute('aria-pressed',String(b.dataset.projectFilter===key));
   });
-  games.hidden = !playing;
-  if(playing && !games.querySelector('.game-grid')){
-    games.insertAdjacentHTML('beforeend',gameGrid('games/index.html'));
-  }
   let count = 0;
   root.querySelectorAll('.project-card').forEach(card=>{
     card.hidden = key!=='all' && !card.dataset.category.split(' ').includes(key);
     if(!card.hidden) count++;
   });
-  root.querySelector('.filter-count').textContent = playing
-    ? arcadeGames.length+' games'
-    : count+(count===1?' project':' projects');
+  root.querySelector('.filter-count').textContent = count+(count===1?' project':' projects');
 }
 function resetProjectView(root){filterProjects(root,'all')}
 function filterSkills(root){let active=root.querySelector('[data-skill-filter][aria-pressed=true]')?.dataset.skillFilter||'all';let q=root.querySelector('input[type=search]').value.trim().toLowerCase(),total=0;root.querySelectorAll('.skill-group').forEach(g=>{let n=0;g.querySelectorAll('.skill-item').forEach(b=>{let show=(active==='all'||active===g.dataset.skillGroup)&&b.dataset.search.includes(q);b.hidden=!show;if(show)n++});g.hidden=!n;g.querySelector('.skill-group-head span').textContent=n+' skills';total+=n});root.querySelector('.empty-skills').hidden=!!total}

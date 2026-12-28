@@ -8,6 +8,15 @@ const projects=[{n:'FactShield',type:'AI / ML · Full-stack',desc:'I built FactS
    resources:[['Internship certificate','assets/agrosense/internship-certificate.pdf'],['Project images','assets/agrosense/project-images.pdf']],
    scores:[['Random Forest',98.25],['Decision Tree',97.95],['Naive Bayes',67.88],['KNN',57.92]]}
 ,{n:'The Eleventh Hour',type:'Web development · Mock e-commerce',desc:'I built a mock storefront for last-minute needs, from printing an assignment to finding a midnight snack. You can browse all four categories as a guest or create an account.',demo:'https://eleventh-hour-lime.vercel.app/',screenshot:'assets/eleventh-hour.webp',alt:'The Eleventh Hour storefront with cards for stationery, printing, midnight snacks, and medical supplies',metric:'Responsive full-stack website',tags:['HTML','CSS','JavaScript','PHP','MySQL']},
+ {n:'Mini Games',
+  type:'Python · Web development',
+  desc:'I turned exercises from my Python course into eight browser games. Try a hand of Blackjack, guess a word in Hangman or challenge the computer to Rock Paper Scissors.',
+  demo:'games/index.html',
+  demoLabel:'Play mini games',
+  screenshot:'assets/mini-games.webp',
+  alt:'Mini Games gallery with illustrated cards for Blackjack, Hangman, Rock Paper Scissors and Treasure Map',
+  metric:'8 playable games · Original Python notebooks',
+  tags:['Python','JavaScript','HTML','CSS','Jupyter Notebook']},
  {n:'BreatheWise AI',
   type:'AI · Air quality',
   desc:'BreatheWise AI compares hourly air quality and weather forecasts so people can choose when to walk, commute or exercise outdoors.',
@@ -39,7 +48,7 @@ const skills=[['Data & analytics',['Data validation','EDA','Trend analysis','Seg
 const certs=[['Human-Computer Interaction','NPTEL · IIIT Delhi','Top 1%'],['Joy of Computing with Python','NPTEL · IIT Madras','Top 5%'],['Privacy & Security in Online Media','NPTEL · IIIT Hyderabad','Elite + Silver'],['Computer Vision and Image Processing','NPTEL · IIT Guwahati','Elite'],['Gen AI Exchange Program','Google Cloud',''],['AI Bootcamp (Machine Learning)','IBM SkillsBuild',''],['Natural Language Processing','NPTEL · IIT Kharagpur',''],['Ethical Hacking','NPTEL · IIT Kharagpur',''],['Google Analytics','Google','']];
 // Each silhouette and plaque [centre x, centre y, width, height] shares the 1536 × 1024 map viewBox.
 const buildings = [
-  {id:'projects',title:'Project Innovation Lab',detail:projects.length+' projects and 8 mini games',image:'project-innovation-lab',
+  {id:'projects',title:'Project Innovation Lab',detail:projects.length+' project case studies',image:'project-innovation-lab',
    plate:[514,310,144,52], points:'317,292 317,220 339,219 339,166 353,163 353,141 400,134 400,123 589,94 626,121 718,132 718,240 670,269 612,307 587,330 440,319 370,285'},
   {id:'experience',title:'Career Tower',detail:'Work experience',image:'career-tower',
    plate:[1070,319,154,47], points:'945,305 945,52 991,49 991,22 1053,14 1123,20 1123,72 1189,78 1189,123 1253,130 1253,181 1290,183 1290,298 1160,341 990,340'},

@@ -13,8 +13,8 @@ With Python installed, run `py -m http.server 8000` in the Antigravity terminal 
 ## What is included
 
 - Three professional color palettes: Editorial Bloom, Botanical Studio, Midnight Tech. Select the round theme control in the header.
-- [Mini Games](games/index.html) has eight browser adaptations from the [Python course](https://github.com/HarsheenKaur11/100-projects-course). Open the page directly or use the Mini Games filter in either project gallery. JavaScript runs the games locally. Each links to its Python notebook.
-- Seven project case studies with category filters. AgroSense is the professional view of Crop Failure Risk Analysis. Its internship certificate and six original report figures are in assets/agrosense/.
+- [Mini Games](games/index.html) has eight browser adaptations from the [Python course](https://github.com/HarsheenKaur11/100-projects-course). Open the fifth project card in either portfolio view to play or read the case study. JavaScript runs the games locally. Each links to its Python notebook.
+- Eight project case studies with category filters. AgroSense is the professional view of Crop Failure Risk Analysis. Its internship certificate and six original report figures are in assets/agrosense/.
 - Searchable skill gallery with local SVG brand-inspired icons and distinct pictograms for concepts. Click a skill to see context.
 - Three professional roles, education, nine certifications, and NIQ recognition.
 - Harsheen's World with seven destinations, day/night toggle, zoom and scroll/pan, tour progress, reset, and accessible directory navigation.
@@ -45,7 +45,7 @@ Eight supplied single-pose clay cutouts share the map’s coordinate system. Mov
 
 ## Content and publication notes
 
-The three source resumes describe the original four projects and nine certifications. The portfolio also includes three newer projects. Samvaad has been omitted from both the site and the general resume to keep the professional profile consistent. The consolidated public-facing resume omits the original phone number and postal code; email and LinkedIn are retained. Review these contact details before hosting.
+The three source resumes describe the original four projects and nine certifications. The portfolio also includes four newer projects. Samvaad has been omitted from both the site and the general resume to keep the professional profile consistent. The consolidated public-facing resume omits the original phone number and postal code; email and LinkedIn are retained. Review these contact details before hosting.
 
 [FactShield](https://factshield-harsheen.vercel.app/), [StockMinds](https://stockminds.vercel.app/), and [The Eleventh Hour](https://eleventh-hour-lime.vercel.app/) include screenshots of their live demos. Select “Browse as a guest” to view The Eleventh Hour storefront.
 

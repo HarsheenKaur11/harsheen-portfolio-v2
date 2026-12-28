@@ -31,9 +31,36 @@ function route(){
   main.focus({preventScroll:true});
   window.scrollTo(0,0);
 }
-function act(action){
-  if(action==='restart') move = games[current.id]();
-  else move(action);
+// Wait for the physical motion before revealing the outcome. Restart and
+// navigation can replace this board at any time, even between beats.
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+async function reveal(effect,show){
+  if(reducedMotion.matches) return show();
+  const active=board;
+  active.classList.add(effect);
+  active.querySelectorAll('button').forEach(b=>b.disabled=true);
+  if(effect==='winding'){
+    active.querySelector('.duel').classList.remove('thrown');
+    active.querySelectorAll('.gesture').forEach(el=>el.innerHTML=glove());
+    active.querySelectorAll('.side strong').forEach(el=>el.textContent='…');
+  }
+  active.querySelector('.status').textContent=effect==='winding'?'Rock, paper, scissors…':'In the air…';
+  const motion=active.querySelector(effect==='winding'?'.gesture':'.disk');
+  await Promise.allSettled(motion.getAnimations().map(a=>a.finished));
+  if(!active.isConnected) return;
+  active.classList.remove(effect);
+  show();
+}
+
+async function act(action){
+  if(action==='restart'){
+    route();
+  }else{
+    const active=board;
+    if(current.id==='rps') await reveal('winding',()=>move(action));
+    else await move(action);
+    if(!active.isConnected) return;
+  }
   const controls = [...board.querySelectorAll('button:enabled, input')];
   const next = controls.find(el=>el.dataset.move===action) || controls[0];
   next?.focus({preventScroll:true});
@@ -88,6 +115,22 @@ function blackjack(){
     }
     board.innerHTML = panel('Dealer'+(done?' · '+theirs:'')+display(dealer,!done)+'You · '+mine+display(hand))+
       statusLine(message)+(done?replay():choices(['Hit','Stand']));
+    const [house,player]=board.querySelectorAll('.cards');
+    if(action===undefined){
+      board.querySelectorAll('.card').forEach((card,i)=>{
+        card.classList.add('deal');
+        card.style.setProperty('--delay',i*70+'ms');
+      });
+    }else{
+      if(action==='0') player.lastElementChild.classList.add('deal');
+      if(done){
+        house.children[1].classList.add('reveal-card');
+        [...house.children].slice(2).forEach((card,i)=>{
+          card.classList.add('deal');
+          card.style.setProperty('--delay',(i+1)*110+'ms');
+        });
+      }
+    }
   }
   turn();
   return turn;
@@ -103,10 +146,11 @@ function hangman(){
     }
     const masked = [...word].map(c=>guessed.has(c)?c:'_').join('');
     const won = !masked.includes('_');
+    const shown = [...(lives?masked:word)].map(c=>c===letter?'<span class="pop">'+c+'</span>':c).join('');
     const letters = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(c=>button(c,c,guessed.has(c))).join('');
     const pips = Array.from({length:6},(_,i)=>'<i class="'+(lives>i?'':'empty')+'"></i>').join('');
     board.innerHTML = panel('<div class="pips" aria-hidden="true">'+pips+'</div>'+lives+' of 6 lives'+
-      '<div class="word">'+(lives?masked:word)+'</div>')+
+      '<div class="word'+(letter&&!word.includes(letter)?' miss':'')+'">'+shown+'</div>')+
       statusLine(won?'You found the word!':!lives?'Out of lives. The word was '+word+'.':!letter?'Tap a letter or use your keyboard.':word.includes(letter)?letter+' is in the word!':letter+' is a miss.')+
       (won||!lives?replay():'<div class="letters">'+letters+'</div>');
   }
@@ -114,21 +158,40 @@ function hangman(){
   return guess;
 }
 
+// Mirrored gloves share the same drawing, with a different cuff for each side.
+function glove(move=0){
+  const poses=[
+    '<path d="M18 34Q32 15 53 15H74C88 15 88 32 78 33H59M18 69L47 79H71Q86 78 80 65Q96 61 87 48Q100 33 78 33H55L43 22"/><path d="M77 33H58M87 48H66M80 65H66"/><path d="M24 32Q40 15 55 18L70 30C78 40 67 50 58 44L48 38Q45 51 32 53"/>',
+    '<path d="M17 33L43 11Q53 4 60 10Q66 18 51 27L94 18C106 16 108 30 98 33L68 40L107 34C120 33 120 49 109 50L70 55L101 53C114 52 114 67 103 68L67 69L90 70C102 70 102 84 90 84L51 82Q36 80 17 69Z"/><path d="M51 27Q43 48 32 50"/>',
+    '<path d="M16 34L37 20Q47 15 60 19L105 9C118 7 120 22 109 26L66 40L109 48C122 51 118 66 106 65L81 62Q85 72 73 73Q73 86 58 83L39 79L16 69Z"/><path d="M81 62L64 58Q51 58 55 68Q57 72 73 73M24 30Q40 14 52 21L67 34Q73 44 62 48Q56 50 46 41Q43 53 33 54"/>'
+  ];
+  return `<svg viewBox="0 0 124 96" aria-hidden="true" fill="#fffaf0" stroke="#302448" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    ${poses[move]}<rect x="4" y="27" width="20" height="50" rx="6" fill="var(--cuff)"/><path d="M14 37v5" stroke="white"/>
+  </svg>`;
+}
+
 function rps(){
-  const moves = ['Rock','Paper','Scissors'];
-  let you=0,cpu=0,last='Pick your first move.',result='First to three wins.';
+  const moves=['Rock','Paper','Scissors'];
+  let you=0, cpu=0;
+  function side(label,score,move){
+    return `<div class="side"><b>${label} · ${score}</b>
+      <div class="sleeve"><div class="gesture">${glove(move)}</div></div>
+      <strong>${moves[move] || 'Ready'}</strong></div>`;
+  }
   function turn(value){
+    let other, result='First to three wins.';
     if(value!==undefined){
-      const other=random(3), diff=(Number(value)-other+3)%3;
+      other=random(3);
+      const diff=(Number(value)-other+3)%3;
       if(diff===1) you++;
       if(diff===2) cpu++;
-      last=moves[value]+' vs '+moves[other];
       result=['Draw. Go again!','You win the round!','Computer wins the round.'][diff];
     }
     const done=you===3||cpu===3;
-    board.innerHTML=panel(big(you+' — '+cpu)+'You · Computer')+big(last)+
+    board.innerHTML=panel('<div class="duel">'+side('You',you,value)+'<i>VS</i>'+side('Computer',cpu,other)+'</div>')+
       statusLine(done?(you===3?'You win the match!':'Computer wins the match.'):result)+
       (done?replay():choices(moves));
+    if(value!==undefined) board.querySelector('.duel').classList.add('thrown');
   }
   turn();
   return turn;
@@ -150,6 +213,9 @@ function treasure(){
     const grid=Array.from({length:9},(_,i)=>button(done&&i===target?'★':digs.has(i)?'×':coordinate(i),i,done||digs.has(i))).join('');
     board.innerHTML=panel(big(found?'Treasure found!':done?'Out of digs':(3-digs.size)+' digs left'))+
       '<div class="map">'+grid+'</div>'+statusLine(done?'The chest was at '+coordinate(target)+'.':clue)+(done?replay():'');
+    const squares=board.querySelectorAll('.map button');
+    if(done) squares[target].classList.add('chest');
+    if(value!==undefined && !found) squares[value].classList.add('miss');
   }
   dig();
   return dig;
@@ -172,6 +238,7 @@ function virus(){
     board.innerHTML=panel('Choice '+(index+1)+' of 3'+big(question))+
       (answered?statusLine((right?'Correct! ':'Oops! ')+why)+
         (done?big(score+' / 3')+statusLine(score===3?'All clear!':'Try the patrol again.')+replay():button('Next choice →','next')):choices(options));
+    board.querySelector(answered?'.status':'.big').classList.add(answered&&!right?'miss':'slide-in');
   }
   answer();
   return answer;
@@ -193,6 +260,7 @@ function fizzbuzz(){
     }
     board.innerHTML=panel('Number '+n+' of 100'+big(n))+
       statusLine('3 → Fizz · 5 → Buzz · Both → FizzBuzz. Otherwise pick the number.')+choices([String(n),'Fizz','Buzz','FizzBuzz']);
+    board.querySelector('.big').classList.add('slide-in');
   }
   turn();
   return turn;
@@ -200,14 +268,26 @@ function fizzbuzz(){
 
 function coin(){
   const sides=['Heads','Tails'];
-  let run=0,best=0;
+  let run=0,best=0,face=0;
   function flip(value){
-    const face=random(2),hit=Number(value)===face;
-    run=hit?run+1:0;
-    best=Math.max(run,best);
-    board.innerHTML=panel(big(value===undefined?'Call the toss':sides[face]+'!')+
-      'Streak '+run+' · Best '+best)+statusLine(value===undefined?'Which side will land face up?':
-      'You called '+sides[value]+'. '+(hit?'Correct!':'Try again.'))+choices(sides);
+    if(value!==undefined){
+      const next=random(2);
+      const disk=board.querySelector('.disk');
+      disk.style.setProperty('--from',face*180+'deg');
+      disk.style.setProperty('--to',(1080+next*180)+'deg');
+      face=next;
+      run=Number(value)===face?run+1:0;
+      best=Math.max(run,best);
+    }
+    function render(){
+      board.innerHTML=panel(`<div class="toss" aria-hidden="true">
+        <div class="disk" style="transform:rotateX(${face*180}deg)"><span>H</span><span>T</span></div>
+      </div>`+big(value===undefined?'Call the toss':sides[face]+'!')+
+        'Streak '+run+' · Best '+best)+statusLine(value===undefined?'Which side will land face up?':
+        'You called '+sides[value]+'. '+(Number(value)===face?'Correct!':'Try again.'))+choices(sides);
+    }
+    if(value===undefined) render();
+    else return reveal('flipping',render);
   }
   flip();
   return flip;
@@ -228,11 +308,13 @@ function auction(){
       bids.push({name,bid:Number(action.get('bid'))});
       board.innerHTML=panel(big('Bid sealed!')+bids.length+' received')+statusLine('Pass the device to the next player.')+
         '<div class="controls">'+button('Next player','next')+(bids.length>1?button('Reveal winner','reveal'):'')+'</div>';
+      board.querySelector('.big').classList.add('pop');
     }else if(action==='reveal'){
       const best=Math.max(...bids.map(b=>b.bid));
       const winners=bids.filter(b=>b.bid===best);
       board.innerHTML=panel(big(winners.length===1?'Winning bid':'Tied bids')+'<strong></strong>')+replay();
       board.querySelector('strong').textContent=winners.map(b=>b.name).join(' & ')+' · '+best+' points';
+      board.querySelector('.panel').classList.add('pop');
     }else{
       board.innerHTML=panel('Player '+(bids.length+1)+' · Bid 1 to 100 points')+
         `<form autocomplete="off">

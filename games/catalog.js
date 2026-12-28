@@ -1,4 +1,3 @@
-// Shared by the standalone arcade and the portfolio.
 const arcadeGames = [
   ['blackjack','Blackjack',11,'Draw a card or stand. Get closer to 21 than the dealer without going over.','#bae8d4'],
   ['hangman','Hangman',7,'Reveal the hidden word one letter at a time. You have six misses.','#ffdb91'],
@@ -30,9 +29,9 @@ function arcadeArt(id){
   return `<svg aria-hidden="true" viewBox="0 0 120 100" fill="none" stroke="#302448" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${drawings[id]}</svg>`;
 }
 
-function gameGrid(base=''){
+function gameGrid(){
   return '<div class="game-grid">'+arcadeGames.map(g=>`
-    <a class="game-tile" href="${base}#${g.id}">
+    <a class="game-tile" href="#${g.id}">
       <span class="game-art" style="--tint:${g.color}">${arcadeArt(g.id)}</span>
       <span class="game-copy">
         <strong>${g.title}</strong><span>${g.summary}</span>
