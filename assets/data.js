@@ -7,14 +7,48 @@ const projects=[{n:'FactShield',type:'AI / ML · Full-stack',desc:'I built FactS
    tags:['Python','Scikit-learn','Pandas','XGBoost','NumPy','SciPy','Matplotlib','Seaborn','Excel'],
    resources:[['Internship certificate','assets/agrosense/internship-certificate.pdf'],['Project images','assets/agrosense/project-images.pdf']],
    scores:[['Random Forest',98.25],['Decision Tree',97.95],['Naive Bayes',67.88],['KNN',57.92]]}
-,{n:'The Eleventh Hour',type:'Web development · Mock e-commerce',desc:'I built a mock storefront for last-minute needs, from printing an assignment to finding a midnight snack. You can browse all four categories as a guest or create an account.',demo:'https://eleventh-hour-lime.vercel.app/',screenshot:'assets/eleventh-hour.webp',alt:'The Eleventh Hour storefront with cards for stationery, printing, midnight snacks, and medical supplies',metric:'Responsive full-stack website',tags:['HTML','CSS','JavaScript','PHP','MySQL']}];
+,{n:'The Eleventh Hour',type:'Web development · Mock e-commerce',desc:'I built a mock storefront for last-minute needs, from printing an assignment to finding a midnight snack. You can browse all four categories as a guest or create an account.',demo:'https://eleventh-hour-lime.vercel.app/',screenshot:'assets/eleventh-hour.webp',alt:'The Eleventh Hour storefront with cards for stationery, printing, midnight snacks, and medical supplies',metric:'Responsive full-stack website',tags:['HTML','CSS','JavaScript','PHP','MySQL']},
+ {n:'Agent ER',
+  type:'AI · Software reliability',
+  desc:'Agent ER investigates failures in a demo application. It compares possible causes, tests a proposed fix in isolation, and asks an engineer to review the changes.',
+  demo:'https://frontend-kappa-nine-2xr5rtpmob.vercel.app/',
+  screenshot:'assets/agent-er.webp',
+  alt:'Agent ER Failure Lab showing example runtime and configuration errors, their symptoms and possible fixes',
+  metric:'Human review before deployment',
+  tags:['React','TypeScript','FastAPI','Python','SQLite','pytest','Gemini'],
+  demoLabel:'Live UI preview'},
+ {n:'BreatheWise AI',
+  type:'AI · Air quality',
+  desc:'BreatheWise AI compares hourly air quality and weather forecasts so people can choose when to walk, commute or exercise outdoors.',
+  demo:'https://breathewise-ai-eta.vercel.app/',
+  screenshot:'assets/breathewise-ai.webp',
+  alt:'BreatheWise AI dashboard for New Delhi with an air quality gauge, weather readings and an hourly comparison',
+  metric:'Hourly air quality and weather forecasts',
+  tags:['Next.js','TypeScript','Open-Meteo','Recharts','React','Gemini','Supabase']},
+ {n:'Planora AI',
+  type:'AI · Event planning',
+  desc:'Planora AI turns an event description into an editable plan. Organizers can track spending against a budget, manage vendors and see which tasks are due next.',
+  demo:'https://planora-ai-lyart.vercel.app/',
+  screenshot:'assets/planora-ai.webp',
+  alt:'Planora AI wedding dashboard with the event budget, spending and pending tasks',
+  metric:'Budget, vendors and timeline in one workspace',
+  tags:['Next.js','TypeScript','Gemini','Prisma','React','Tailwind CSS','Recharts']},
+ {n:'SeniorSaathi',
+  type:'AI · Accessibility',
+  desc:'Older adults can ask SeniorSaathi by voice or text to explain a confusing message, flag possible scams or walk them through a digital task.',
+  demo:'https://seniorsaathi-taupe.vercel.app/',
+  screenshot:'assets/seniorsaathi.webp',
+  alt:'SeniorSaathi home screen with voice and text input, accessibility settings and reminders',
+  metric:'English, Hindi and Punjabi',
+  tags:['Next.js','React','TypeScript','Gemini','Tailwind CSS','Zod']}
+];
 const jobs=[{date:'Dec 2025 – Present',name:'Data Operations Analyst',org:'NielsenIQ (NIQ)',items:['Validate retail and consumer datasets using Excel PivotTables, VLOOKUP, structured quality checks and internal data tools.','Perform time-sensitive product coding and attribute classification.','Took ownership of end-to-end deadline management for an entire sector within six months of joining.','Received the NIQ Thumbs Up Award for critical product-coding and MDQC work.']},{date:'Aug – Oct 2025',name:'Digital Marketing Associate · Intern',org:'Salo Orthotics',items:['Managed website content, social media and SEO; created campaign content in Canva.','Tracked performance in Meta Business Suite, contributing to organic growth of 450+ Facebook followers.']},{date:'Jun – Aug 2024',name:'Data Analytics Summer Intern',org:'IBM SkillsBuild · Virtual',items:['Analyzed market trends for client segmentation using Python and Excel.','Built dashboards and presented findings in a five-member team.']}];
 const education=[{date:'Oct 2022 – Jun 2025',name:'Bachelor of Computer Applications',org:'Vivekananda Institute of Professional Studies, Delhi',items:['CGPA: 9.48']},{date:'Apr 2021 – Mar 2022',name:'CBSE Senior Secondary · Science (Non-Medical)',org:'Jaspal Kaur Public School, Delhi',items:['86.8%']},{date:'Apr 2019 – Mar 2020',name:'CBSE Secondary Education',org:'Jaspal Kaur Public School, Delhi',items:['93.6%']}];
 const skills=[['Data & analytics',['Data validation','EDA','Trend analysis','Segmentation','Statistics','Excel (PivotTables, VLOOKUP)','Power BI','Tableau','Pandas','NumPy','Matplotlib','Seaborn']],['AI & machine learning',['Scikit-learn','Random Forest','LSTM','ResNet18','NLP','Computer vision']],['Software development',['Python','JavaScript','Java','SQL','PHP','Flask','HTML','CSS','MySQL','Responsive design','API integration']],['Tools & professional skills',['Git','VS Code','Google Colab','WordPress','cPanel','Google Analytics','Meta Business Suite','Canva','PowerPoint','Communication','Project management','Teamwork','Problem solving','Analytical thinking','Attention to detail']]];
 const certs=[['Human-Computer Interaction','NPTEL · IIIT Delhi','Top 1%'],['Joy of Computing with Python','NPTEL · IIT Madras','Top 5%'],['Privacy & Security in Online Media','NPTEL · IIIT Hyderabad','Elite + Silver'],['Computer Vision and Image Processing','NPTEL · IIT Guwahati','Elite'],['Gen AI Exchange Program','Google Cloud',''],['AI Bootcamp (Machine Learning)','IBM SkillsBuild',''],['Natural Language Processing','NPTEL · IIT Kharagpur',''],['Ethical Hacking','NPTEL · IIT Kharagpur',''],['Google Analytics','Google','']];
 // Each silhouette and plaque [centre x, centre y, width, height] shares the 1536 × 1024 map viewBox.
 const buildings = [
-  {id:'projects',title:'Project Innovation Lab',detail:'Four project case studies',image:'project-innovation-lab',
+  {id:'projects',title:'Project Innovation Lab',detail:projects.length+' project case studies',image:'project-innovation-lab',
    plate:[514,310,144,52], points:'317,292 317,220 339,219 339,166 353,163 353,141 400,134 400,123 589,94 626,121 718,132 718,240 670,269 612,307 587,330 440,319 370,285'},
   {id:'experience',title:'Career Tower',detail:'Work experience',image:'career-tower',
    plate:[1070,319,154,47], points:'945,305 945,52 991,49 991,22 1053,14 1123,20 1123,72 1189,78 1189,123 1253,130 1253,181 1290,183 1290,298 1160,341 990,340'},

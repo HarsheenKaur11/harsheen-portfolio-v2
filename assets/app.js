@@ -12,10 +12,42 @@ const projectDetails=[
   result:'Random Forest scored 98.25%, just 0.30 percentage points ahead of Decision Tree. Cloud cover and visibility ranked highest in the model’s feature importance scores. The test measured how well the model classified observed conditions. We presented our findings to faculty mentors. Predicting future crop failures would require a separate evaluation.',
   extension:'In a separate experiment, I compared five regression models using mean squared error and R². I used Gradient Boosting and SciPy to explore how changing fertilizer and pesticide inputs affected estimated yield for a given crop, temperature and rainfall. These estimates would need field validation before anyone could use them to guide farm decisions.',
   flow:['Weather observations','Data preparation','Four classifiers','Test accuracy']},
- {key:'web',color:'peach',label:'04 / Web development',headline:'Building a complete shopping experience.',challenge:'Create a responsive mock storefront with product discovery, account registration and feedback.',approach:'Developed the front end in HTML, CSS and JavaScript; implemented PHP and MySQL for server-side logic, form validation and data storage.',result:'A responsive full-stack mock e-commerce website with product browsing, registration and feedback pages.',flow:['Browse products','Registration','PHP validation','MySQL storage']}
+ {key:'web',color:'peach',label:'04 / Web development',headline:'Building a complete shopping experience.',challenge:'Create a responsive mock storefront with product discovery, account registration and feedback.',approach:'Developed the front end in HTML, CSS and JavaScript; implemented PHP and MySQL for server-side logic, form validation and data storage.',result:'A responsive full-stack mock e-commerce website with product browsing, registration and feedback pages.',flow:['Browse products','Registration','PHP validation','MySQL storage']},
+ {key:'ai web',
+  color:'blue',
+  label:'05 / Software reliability',
+  headline:'How can an engineer check a proposed fix?',
+  challenge:'A single error message can point to several possible causes. Engineers need a way to compare them and see whether a change solves the original problem.',
+  approach:'I built a lab with repeatable failures, from a division by zero to a missing configuration value. The agent reproduces a failure, tests possible causes and runs checks on a proposed patch in isolation.',
+  result:'An engineer can review the code changes and test results before approving a patch. The public preview shows the console and the Failure Lab interface.',
+  flow:['Capture error','Compare causes','Test patch','Review changes']},
+ {key:'ai data',
+  color:'green',
+  label:'06 / Air quality',
+  headline:'When is a better time to go for a walk?',
+  challenge:'A single air quality reading tells you little about how conditions might change between a morning walk and an evening commute.',
+  approach:'I paired hourly PM2.5 and PM10 forecasts with local weather and plotted them together. People can compare time slots for an activity and build a schedule around their routine.',
+  result:'The dashboard shows how forecast conditions vary through the day and lets families turn a preferred time slot into a shared plan.',
+  flow:['Select a city','Check forecasts','Compare hours','Plan activities']},
+ {key:'ai web',
+  color:'violet',
+  label:'07 / Event planning',
+  headline:'From an event idea to a working budget.',
+  challenge:'When quotes, deadlines and payments live in different places, it is easy to miss what a new booking does to the budget.',
+  approach:'I used Gemini to draft an editable plan from a short event brief. The dashboard brings vendor details, expenses and upcoming tasks together on one timeline.',
+  result:'Organizers can compare planned and actual spending as bookings change, then check the next deadline without leaving the event workspace.',
+  flow:['Describe event','Edit plan','Add expenses','Track tasks']},
+ {key:'ai web',
+  color:'peach',
+  label:'08 / Accessibility',
+  headline:'What does this message mean, and what can I do next?',
+  challenge:'Small print, unfamiliar terms and urgent requests can make it difficult for older adults to decide how to respond to a message.',
+  approach:'I combined voice and text input with adjustable text size and support for English, Hindi and Punjabi. The assistant explains notices in plain language and breaks common tasks into steps.',
+  result:'People can review warning signs in a suspicious message, practice a task or set a reminder in their preferred language.',
+  flow:['Choose language','Speak or type','Read explanation','Follow steps']}
 ];
 function demoLink(p) {
-  return p.demo ? `<a class="demo-link" href="${p.demo}" target="_blank" rel="noopener" aria-label="Try ${p.n} live (opens in a new tab)">Try live demo ↗</a>` : '';
+  return p.demo ? `<a class="demo-link" href="${p.demo}" target="_blank" rel="noopener" aria-label="${p.demoLabel || 'Try live demo'} for ${p.n} (opens in a new tab)">${p.demoLabel || 'Try live demo'} ↗</a>` : '';
 }
 function projectImage(p) {
   return `<img class="project-shot" src="${p.screenshot}" alt="${p.alt}" width="1920" height="963" loading="lazy">`;

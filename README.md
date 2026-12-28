@@ -13,7 +13,7 @@ With Python installed, run `py -m http.server 8000` in the Antigravity terminal 
 ## What is included
 
 - Three professional color palettes: Editorial Bloom, Botanical Studio, Midnight Tech. Select the round theme control in the header.
-- Four project case studies with category filters. AgroSense is the professional view of Crop Failure Risk Analysis. Its internship certificate and six original report figures are in assets/agrosense/.
+- Eight project case studies with category filters. AgroSense is the professional view of Crop Failure Risk Analysis. Its internship certificate and six original report figures are in assets/agrosense/.
 - Searchable skill gallery with local SVG brand-inspired icons and distinct pictograms for concepts. Click a skill to see context.
 - Three professional roles, education, nine certifications, and NIQ recognition.
 - Harsheen's World with seven destinations, day/night toggle, zoom and scroll/pan, tour progress, reset, and accessible directory navigation.
@@ -44,9 +44,13 @@ Eight supplied single-pose clay cutouts share the map’s coordinate system. Mov
 
 ## Content and publication notes
 
-The three source resumes describe the same four projects and nine certifications; these have been deduplicated. Samvaad has been omitted from both the site and the general resume to keep the professional profile consistent. The consolidated public-facing resume omits the original phone number and postal code; email and LinkedIn are retained. Review these contact details before hosting.
+The three source resumes describe the original four projects and nine certifications. The portfolio also includes four newer projects. Samvaad has been omitted from both the site and the general resume to keep the professional profile consistent. The consolidated public-facing resume omits the original phone number and postal code; email and LinkedIn are retained. Review these contact details before hosting.
 
-[FactShield](https://factshield-harsheen.vercel.app/), [StockMinds](https://stockminds.vercel.app/), and [The Eleventh Hour](https://eleventh-hour-lime.vercel.app/) include screenshots of their live demos. Select “Browse as a guest” to view The Eleventh Hour storefront. The Crop Failure Risk Analysis illustration is a UI concept. FactShield and StockMinds metrics come from the resumes. The AgroSense chart in the professional Projects section uses the weather classification results on page 24 of the 2024 IBM SkillsBuild and CSRBOX internship report. Yield metrics are omitted because pages 32 and 33 disagree. No GitHub links, live demos, unsupported accomplishments, or skill proficiency percentages have been invented. Skill brand-inspired SVG icons are locally drawn approximations, not official downloaded logo assets; they can be replaced with verified trademark-compatible assets later. Conceptual skills use semantic pictograms. Open `/#city` to visit the neighbourhood. The map uses matched day and night renders with SVG hit regions and live HTML signs. The 1536 × 1024 map and 1199 × 1312 house coordinates are in `assets/data.js`. Keep those aspect ratios and landmark positions when replacing the artwork.
+[FactShield](https://factshield-harsheen.vercel.app/), [StockMinds](https://stockminds.vercel.app/), and [The Eleventh Hour](https://eleventh-hour-lime.vercel.app/) include screenshots of their live demos. Select “Browse as a guest” to view The Eleventh Hour storefront.
+
+[Agent ER](https://frontend-kappa-nine-2xr5rtpmob.vercel.app/), [BreatheWise AI](https://breathewise-ai-eta.vercel.app/), [Planora AI](https://planora-ai-lyart.vercel.app/), and [SeniorSaathi](https://seniorsaathi-taupe.vercel.app/) each have a screenshot and a link to the deployed app. Agent ER links to a preview of the interface.
+
+The Crop Failure Risk Analysis illustration is a UI concept. FactShield and StockMinds metrics come from the resumes. The AgroSense chart in the professional Projects section uses the weather classification results on page 24 of the 2024 IBM SkillsBuild and CSRBOX internship report. Yield metrics are omitted because pages 32 and 33 disagree. No GitHub links, live demos, unsupported accomplishments, or skill proficiency percentages have been invented. Skill brand-inspired SVG icons are locally drawn approximations, not official downloaded logo assets; they can be replaced with verified trademark-compatible assets later. Conceptual skills use semantic pictograms. Open `/#city` to visit the neighbourhood. The map uses matched day and night renders with SVG hit regions and live HTML signs. The 1536 × 1024 map and 1199 × 1312 house coordinates are in `assets/data.js`. Keep those aspect ratios and landmark positions when replacing the artwork.
 
 ## Original release QA
 
