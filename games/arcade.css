@@ -1,0 +1,48 @@
+@import url('tiles.css');
+*{box-sizing:border-box}
+body{margin:0;color:#302448;background:linear-gradient(#614c9410 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,#614c9410 1px,transparent 1px) 0 0/30px 30px,#f4eeff;font:16px/1.5 'Trebuchet MS',Arial,sans-serif}
+a{color:inherit;font-weight:700;text-underline-offset:4px}
+header,main{width:min(1140px,91%);margin:auto}
+header,.bar{display:flex;justify-content:space-between;align-items:center;font-size:14px;gap:12px}
+header{padding:20px 0;border-bottom:2px solid #302448}
+header span{font-weight:800}
+main{text-align:center;outline:none;padding:36px 0 54px}
+h1,h2,p{margin:0}
+h1{font:900 clamp(50px,7vw,88px)/1.06 'Trebuchet MS',Arial,sans-serif;letter-spacing:-.065em;text-shadow:0 5px white,0 7px #c1a7ff}
+h1:before,h1:after{content:'✦';display:inline-block;color:#fdad35;font-size:.52em;vertical-align:middle;margin:0 .5em;transform:rotate(12deg);text-shadow:1px 2px #302448}
+.intro{margin:18px auto 32px;color:#564c66}
+.shell{max-width:700px;margin:auto}
+.cabinet{background:#fffdf5;border:2px solid;border-radius:22px;box-shadow:5px 6px #302448;margin:16px 0 24px;overflow:hidden}
+.banner{display:flex;align-items:center;justify-content:center;gap:14px;background:var(--tint);padding:12px;border-bottom:2px solid}
+.banner svg{width:84px;flex-shrink:0}
+h2{font-size:clamp(26px,5vw,38px);line-height:1.05;letter-spacing:-.045em;text-align:left}
+.instructions{margin:22px auto 0;width:88%;font-size:15px;color:#574b69}
+#board{padding:22px clamp(12px,4vw,32px) 32px;overflow-wrap:anywhere}
+.panel{background:#efeafa;border-radius:15px;padding:18px;margin-bottom:14px}
+.status{font-weight:bold;margin:10px 0 14px;min-height:24px}
+.controls,.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+button,input{font:inherit;border:2px solid #302448;border-radius:11px;color:#302448;padding:10px 18px;min-height:46px;font-weight:bold}
+button{background:var(--tint);cursor:pointer;box-shadow:2px 3px #302448}
+button:hover:enabled{background:#302448;color:#fff}
+button:active:enabled{translate:1px 2px;box-shadow:none}
+button:disabled{opacity:.5;box-shadow:none;cursor:default}
+:focus-visible{outline:3px solid #8040dc;outline-offset:4px}
+#restart{background:white;font-size:14px;padding:6px 14px;min-height:40px}
+#restart:hover{background:#302448}
+.big{font-size:clamp(24px,5vw,38px);font-weight:900;letter-spacing:-.04em;line-height:1.25}
+.pips{display:flex;justify-content:center;gap:6px;margin:12px auto}
+.pips i{width:16px;height:16px;border-radius:50%;border:2px solid;background:#ff8c90}
+.pips .empty{background:transparent}
+.word{font:bold clamp(18px,5vw,34px) monospace;letter-spacing:.10em;margin:16px 0}
+.letters,.map{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;max-width:490px;margin:auto}
+.letters button,.map button{padding:0;min-height:42px}
+.map{grid-template-columns:repeat(3,1fr);max-width:240px}
+.map button{height:58px}
+.cards{margin:8px auto 14px;gap:6px}
+.card{width:51px;border:2px solid #302448;font:bold 21px/62px Georgia;background:white;border-radius:7px;box-shadow:1px 3px #302448}
+.red{color:#bd264c}
+.back{background:repeating-linear-gradient(45deg,#b9a4ff 0 4px,#f5eeff 4px 7px)}
+form{display:grid;gap:14px;max-width:310px;text-align:left;margin:auto}
+input{width:100%;display:block;margin-top:4px}
+@media(max-width:560px){header span{display:none}.letters{grid-template-columns:repeat(6,1fr)}main{padding-top:24px}.banner svg{width:60px}.bar{font-size:13px}.panel{padding:13px 6px}.controls button{padding:10px 12px}.game-grid{gap:20px}.game-art{height:120px}}
+main:focus-visible{outline:none}

@@ -1,0 +1,15 @@
+/* The same arcade tiles appear in both portfolio views. */
+.game-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:22px;padding:3px 5px 8px 1px}
+.game-tile{display:flex;flex-direction:column;background:#fffdf5;color:#302448;text-decoration:none;border:2px solid #302448;border-radius:19px;box-shadow:4px 5px #302448;overflow:hidden;text-align:left;transition:translate .16s}
+.game-tile:hover{translate:0 -4px}
+.game-art{display:grid;place-items:center;position:relative;height:140px;border-bottom:2px solid #302448;background:radial-gradient(#30244821 1px,transparent 1.5px) 0 0/12px 12px,var(--tint)}
+.game-art svg{width:130px;filter:drop-shadow(3px 5px 0 #30244826)}
+.game-art:before,.game-art:after{content:'✦';position:absolute;left:15%;top:20%;font-size:24px;color:#fffdf5;text-shadow:1px 1px #302448}
+.game-art:after{left:79%;top:56%;font-size:19px}
+.game-copy{padding:18px;display:flex;flex:1;gap:8px;flex-direction:column;font:14px/1.5 Arial,sans-serif;color:#564c66}
+.game-copy strong{font:900 21px/1.15 'Trebuchet MS',Arial,sans-serif;letter-spacing:-.7px;color:#302448}
+.game-foot{display:flex;justify-content:space-between;align-items:center;padding-top:10px;margin-top:auto}
+.game-foot small,.arc-label{font:700 12px/1.4 'Courier New',monospace;letter-spacing:1.4px}
+.game-foot b{background:#302448;color:white;border-radius:50px;padding:6px 16px}
+.game-tile:hover b{background:#7141b0}
+@media(prefers-reduced-motion:reduce){.game-tile{transition:none}.game-tile:hover{translate:none}}
