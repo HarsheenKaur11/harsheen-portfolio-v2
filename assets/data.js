@@ -65,11 +65,44 @@ const buildings = [
 ];
 
 // Window rectangles [x, y, width, height] on the 1199 × 1312 cutaway.
+// The crop stays 3:2. 'overlap' sets how far the panel can rise over each scene.
 const rooms = [
-  {"label":"01 / Bookshelf","title":"Reading","description":"Making room for new ideas and different perspectives.","rect":[280,267,382,218]},
-  {"label":"02 / Writing desk","title":"Creative writing","description":"A place for imagination, expression and storytelling.","rect":[686,267,359,218]},
-  {"label":"03 / Record player","title":"Music","description":"A soundtrack for everyday life.","rect":[280,510,382,210]},
-  {"label":"04 / Travel wall","title":"Travelling","description":"Exploring places and collecting new perspectives.","rect":[686,510,359,210]},
-  {"label":"05 / Studio","title":"Design","description":"Finding beauty in thoughtful, useful experiences.","rect":[280,744,382,211]},
-  {"label":"06 / Learning corner","title":"Learning","description":"Staying curious and discovering something new.","rect":[686,744,359,211]}
+  {
+    label:'01 / Bookshelf', title:'Reading',
+    description:'Making room for new ideas and different perspectives.',
+    rect:[280,267,382,218], art:'01-reading', overlap:11,
+    note:'A book lets me spend time with someone else’s way of thinking. Sometimes a single sentence changes how I look at an everyday situation.'
+  },
+  {
+    label:'02 / Writing desk', title:'Creative writing',
+    description:'A place for imagination, expression and storytelling.',
+    rect:[686,267,359,218], art:'02-creative-writing', overlap:15,
+    note:'A small observation can become a scene, a character or a question. I like exploring how a story changes when someone else gets to tell it.'
+  },
+  {
+    label:'03 / Record player', title:'Music',
+    description:'A soundtrack for everyday life.',
+    rect:[280,510,382,210], art:'03-music', overlap:12,
+    note:'Music can change the pace of a moment. It can bring energy to a familiar routine or leave a little space to pause and think.'
+  },
+  {
+    label:'04 / Travel wall', title:'Travelling',
+    description:'Exploring places and collecting new perspectives.',
+    rect:[686,510,359,210], art:'04-travelling', overlap:10,
+    note:'What catches my attention in a new place is often an everyday detail, like the shape of a doorway or the sounds of a street waking up.'
+  },
+  {
+    label:'05 / Studio', title:'Design',
+    description:'Finding beauty in thoughtful, useful experiences.',
+    rect:[280,744,382,211], art:'05-design', overlap:14,
+    note:'Where does the eye go first? I use spacing, colour and labels to make a busy dashboard easier to read.',
+    links:projects.filter(p=>p.demo && ['BreatheWise AI','Planora AI'].includes(p.n)).map(p=>({name:p.n,url:p.demo}))
+  },
+  {
+    label:'06 / Learning corner', title:'Learning',
+    description:'Staying curious and discovering something new.',
+    rect:[686,744,359,211], art:'06-learning', overlap:12,
+    note:'I test new ideas in small projects. My Python notebooks show how loops reveal letters in Hangman and functions score a hand of Blackjack.',
+    links:[{name:'Python notebooks',url:'https://github.com/HarsheenKaur11/100-projects-course'}]
+  }
 ];

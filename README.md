@@ -31,6 +31,7 @@ assets/city.js                    Landmark and room navigation, camera and light
 assets/world.css                  Responsive neighbourhood and detail views
 assets/residents.js               Clay residents, paths and ambience controls
 assets/world/residents/           Transparent WebP cutouts
+assets/world/home-rooms/          Six room backgrounds in 768px and 1536px WebP versions
 assets/world/                     Local WebP maps, landmark renders and six-room cutaway
 resumes/Harsheen_Kaur_General_Resume.pdf
 resumes/Harsheen_Kaur_General_Resume.md
@@ -42,6 +43,14 @@ AGENTS.md                         Scope and guardrails for Antigravity
 Use **Start exploring** to open the first unvisited landmark. The guide highlights the next stop on the map. **Skip tour** leaves saved progress intact, while **Reset tour** clears it. Direct selection always works.
 
 Eight supplied single-pose clay cutouts share the map’s coordinate system. Movement follows authored paths with pauses, a small step effect and direction changes. The guide travels along the entrance path. The seated café visitor stays still. Night slows activity, and **Pause ambience** saves a local preference. System reduced motion keeps the residents still. Movement also stops while a detail is open or the map is out of view.
+
+## My Home · V4
+
+Pick a window or its matching directory button to enter a room. Use the previous and next controls or the left and right arrow keys to move between rooms. Browser Back and **Back to My Home** return to the cottage. Escape and **Return to neighbourhood** close the dialog.
+
+The six entries in `rooms` in `assets/data.js` contain the original captions, editable notes, window coordinates and artwork filenames. The optional `links` list takes a name and URL for each item. The Design links reuse published project URLs. Learning links to the original Python course notebooks.
+
+Only the open room requests its background. Keep the 3:2 composition when exporting the two WebP sizes from the supplied artwork. The `overlap` percentage sets how far the text panel rises over the lower edge of each illustration. Very short landscape screens use a side panel. The text and controls work even if the image fails to load.
 
 ## Content and publication notes
 

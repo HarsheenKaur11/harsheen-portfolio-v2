@@ -222,43 +222,123 @@ const world = (() => {
         <div class="room-list" role="group" aria-label="Choose a room">
           ${rooms.map(({ title }, i) => `<button data-room="${i}" aria-pressed="false"><span>${num(i)}</span>${title}</button>`).join('')}
         </div>
-        <section class="room-card" hidden>
-          <div aria-live="polite" class="room-text"></div>
-          <div class="room-controls">
-            <button data-step="-1">← Previous</button>
-            <button data-step="1">Next →</button>
-          </div>
-          <button class="text-button" data-home>Back to home</button>
-        </section>
       </div>
-    </div>`;
+    </div>
+    <section class="room-detail" hidden>
+      <div class="room-stage"></div>
+      <span role="status" class="room-update"></span>
+      <nav class="room-controls" aria-label="Browse rooms">
+        <button data-step="-1" aria-label="Previous room">← Previous<span> room</span></button>
+        <button data-close>Return to neighbourhood</button>
+        <button data-step="1" aria-label="Next room">Next<span> room</span> →</button>
+      </nav>
+    </section>`;
   }
-  let selected = 0,
-    origin;
+
+  let selected = 0, origin, homeScroll = 0, closingRoom = false;
   function chooseRoom(i, trigger) {
-    const card = modal.querySelector('.room-card');
-    if (trigger) origin = trigger;
+    const detail = modal.querySelector('.room-detail');
+    if (trigger) {
+      origin = trigger;
+      homeScroll = modal.scrollTop;
+      modal.querySelector('.home-view').hidden = true;
+      detail.hidden = false;
+      modal.classList.add('room-open');
+      modal.setAttribute('aria-labelledby', 'hobby-title');
+    }
     selected = (i + rooms.length) % rooms.length;
-    const { label, title, description } = rooms[selected];
-    modal
-      .querySelectorAll('[data-room]')
-      .forEach((b) => b.setAttribute('aria-pressed', +b.dataset.room === selected));
-    card.hidden = false;
-    card.querySelector('.room-text').innerHTML =
-      `<div class="eyebrow">${label}</div><h3 tabindex="-1">${title}</h3><p>${description}</p>`;
-    if (trigger) card.querySelector('h3').focus({ preventScroll: true });
-    card.scrollIntoView({ block: 'nearest' });
+    const { label, title, description, note, art, overlap, links = [] } = rooms[selected];
+    const src = 'assets/world/home-rooms/' + art;
+    const stage = detail.querySelector('.room-stage');
+    const focusTitle = trigger || stage.contains(document.activeElement);
+    stage.style.setProperty('--overlap', '-' + overlap + '%');
+    stage.innerHTML = `
+      <img class="room-art" alt="" width="1536" height="1024"
+        sizes="(max-width: 700px) 96vw, min(94vw, 1020px)"
+        srcset="${src}-sm.webp 768w, ${src}.webp 1536w" src="${src}.webp">
+      <article class="room-panel">
+        <div class="room-text">
+          <div class="room-label">${label}</div>
+          <h3 id="hobby-title" tabindex="-1">${title}</h3>
+          <p>${description}</p>
+        </div>
+        <div class="room-story">
+          <p>${note}</p>
+          ${links.length ? `<div class="room-links">${links.map(({ name, url }) =>
+            `<a href="${url}" target="_blank" rel="noopener">${name} ↗</a>`).join('')}</div>` : ''}
+        </div>
+      </article>`;
+    const image = stage.querySelector('img');
+    image.onerror = () => image.hidden = true;
+    modal.scrollTop = 0;
+    if (focusTitle) $('hobby-title').focus({ preventScroll: true });
+    else detail.querySelector('[role=status]').textContent = title + '. ' + description;
+  }
+  function restoreHome() {
+    modal.classList.remove('room-open');
+    modal.setAttribute('aria-labelledby', 'modal-title');
+    modal.querySelector('.home-view').hidden = false;
+    modal.querySelector('.room-detail').hidden = true;
+    modal.querySelector('.room-stage').replaceChildren();
+    modal.querySelectorAll('[data-room]').forEach(b => {
+      b.setAttribute('aria-pressed', String(+b.dataset.room === selected));
+    });
+    // History traversal can restore the document focus after popstate.
+    requestAnimationFrame(() => {
+      if (!modal.open || !origin.isConnected || modal.classList.contains('room-open')) return;
+      modal.scrollTop = homeScroll;
+      origin.focus({ preventScroll: true });
+      origin.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    });
+  }
+  // One entry for the room, regardless of how often Previous/Next is used.
+  function stepRoom(direction) {
+    chooseRoom(selected + direction);
+    history.replaceState({ homeRoom: selected }, '');
   }
   modal.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
-    if (b.dataset.room !== undefined) chooseRoom(+b.dataset.room, b);
-    if (b.dataset.step) chooseRoom(selected + Number(b.dataset.step));
-    if (b.hasAttribute('data-home')) {
-      modal.querySelector('.room-card').hidden = true;
-      modal.querySelectorAll('[data-room]').forEach((el) => el.setAttribute('aria-pressed', false));
-      origin.focus({ preventScroll: true });
-      modal.scrollTop = 0;
+    if (b.dataset.room !== undefined) {
+      chooseRoom(+b.dataset.room, b);
+      history.pushState({ homeRoom: selected }, '');
+    } else if (b.dataset.step) stepRoom(+b.dataset.step);
+    else if (b.hasAttribute('data-home')) history.back();
+  });
+  modal.addEventListener('keydown', (e) => {
+    if (!modal.classList.contains('room-open') || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      stepRoom(e.key === 'ArrowLeft' ? -1 : 1);
+    }
+  });
+  function restoreRoomState(state) {
+    if (closingRoom) {
+      closingRoom = false;
+      requestAnimationFrame(() => {
+        if (!modal.open && lastFocus?.isConnected) lastFocus.focus({ preventScroll: true });
+      });
+      return true;
+    }
+    if (mode !== 'city') return false;
+    if (Number.isInteger(state?.homeRoom) && rooms[state.homeRoom]) {
+      if (!modal.open || modalContext !== 'home') openDestination('home');
+      chooseRoom(state.homeRoom, modal.querySelector('.room-list [data-room="' + state.homeRoom + '"]'));
+      return true;
+    }
+    if (modal.open && modal.classList.contains('room-open')) {
+      restoreHome();
+      return true;
+    }
+    return false;
+  }
+  modal.addEventListener('close', () => {
+    if (!modal.classList.contains('room-open')) return;
+    modal.classList.remove('room-open');
+    modal.setAttribute('aria-labelledby', 'modal-title');
+    if (Number.isInteger(history.state?.homeRoom)) {
+      closingRoom = true;
+      history.back();
     }
   });
   function clearFocus() {
@@ -281,5 +361,6 @@ const world = (() => {
   }
   updateTour();
   setZoom(1);
-  return { setZoom, detail, nextStop };
+  if (Number.isInteger(history.state?.homeRoom)) queueMicrotask(() => restoreRoomState(history.state));
+  return { setZoom, detail, nextStop, restoreRoomState };
 })();
