@@ -70,8 +70,7 @@ const rooms = [
   {
     label:'01 / Bookshelf', title:'Reading',
     description:'Making room for new ideas and different perspectives.',
-    rect:[280,267,382,218], art:'01-reading', overlap:11,
-    note:'A book lets me spend time with someone else’s way of thinking. Sometimes a single sentence changes how I look at an everyday situation.'
+    rect:[280,267,382,218], template:'reading-room'
   },
   {
     label:'02 / Writing desk', title:'Creative writing',

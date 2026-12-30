@@ -247,32 +247,36 @@ const world = (() => {
       modal.setAttribute('aria-labelledby', 'hobby-title');
     }
     selected = (i + rooms.length) % rooms.length;
-    const { label, title, description, note, art, overlap, links = [] } = rooms[selected];
-    const src = 'assets/world/home-rooms/' + art;
+    const { label, title, description, template, note, art, overlap, links = [] } = rooms[selected];
     const stage = detail.querySelector('.room-stage');
     const focusTitle = trigger || stage.contains(document.activeElement);
-    stage.style.setProperty('--overlap', '-' + overlap + '%');
-    stage.innerHTML = `
-      <img class="room-art" alt="" width="1536" height="1024"
-        sizes="(max-width: 700px) 96vw, min(94vw, 1020px)"
-        srcset="${src}-sm.webp 768w, ${src}.webp 1536w" src="${src}.webp">
-      <article class="room-panel">
-        <div class="room-text">
-          <div class="room-label">${label}</div>
-          <h3 id="hobby-title" tabindex="-1">${title}</h3>
-          <p>${description}</p>
-        </div>
-        <div class="room-story">
-          <p>${note}</p>
-          ${links.length ? `<div class="room-links">${links.map(({ name, url }) =>
-            `<a href="${url}" target="_blank" rel="noopener">${name} ↗</a>`).join('')}</div>` : ''}
-        </div>
-      </article>`;
+    if (template) {
+      stage.replaceChildren($(template).content.cloneNode(true));
+    } else {
+      stage.style.setProperty('--overlap', '-' + overlap + '%');
+      const src = 'assets/world/home-rooms/' + art;
+      stage.innerHTML = `
+        <img class="room-art" alt="" width="1536" height="1024"
+          sizes="(max-width: 700px) 96vw, min(94vw, 1020px)"
+          srcset="${src}-sm.webp 768w, ${src}.webp 1536w" src="${src}.webp">
+        <article class="room-panel">
+          <div class="room-text">
+            <div class="room-label">${label}</div>
+            <h3 id="hobby-title" tabindex="-1">${title}</h3>
+            <p>${description}</p>
+          </div>
+          <div class="room-story">
+            <p>${note}</p>
+            ${links.length ? `<div class="room-links">${links.map(({ name, url }) =>
+              `<a href="${url}" target="_blank" rel="noopener">${name} ↗</a>`).join('')}</div>` : ''}
+          </div>
+        </article>`;
+    }
     const image = stage.querySelector('img');
-    image.onerror = () => image.hidden = true;
+    if (image) image.onerror = () => image.hidden = true;
     modal.scrollTop = 0;
     if (focusTitle) $('hobby-title').focus({ preventScroll: true });
-    else detail.querySelector('[role=status]').textContent = title + '. ' + description;
+    else detail.querySelector('[role=status]').textContent = template ? $('hobby-title').textContent : title + '. ' + description;
   }
   function restoreHome() {
     modal.classList.remove('room-open');
