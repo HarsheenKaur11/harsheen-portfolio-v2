@@ -249,10 +249,12 @@ const world = (() => {
     selected = (i + rooms.length) % rooms.length;
     const { label, title, description, note, art, overlap, links = [] } = rooms[selected];
     const src = 'assets/world/home-rooms/' + art;
+    const isReading = art === '01-reading';
+    modal.classList.toggle('reading-open', isReading);
     const stage = detail.querySelector('.room-stage');
     const focusTitle = trigger || stage.contains(document.activeElement);
     stage.style.setProperty('--overlap', '-' + overlap + '%');
-    stage.innerHTML = `
+    stage.innerHTML = isReading ? renderReadingRoom(src) : `
       <img class="room-art" alt="" width="1536" height="1024"
         sizes="(max-width: 700px) 96vw, min(94vw, 1020px)"
         srcset="${src}-sm.webp 768w, ${src}.webp 1536w" src="${src}.webp">
@@ -275,7 +277,7 @@ const world = (() => {
     else detail.querySelector('[role=status]').textContent = title + '. ' + description;
   }
   function restoreHome() {
-    modal.classList.remove('room-open');
+    modal.classList.remove('room-open', 'reading-open');
     modal.setAttribute('aria-labelledby', 'modal-title');
     modal.querySelector('.home-view').hidden = false;
     modal.querySelector('.room-detail').hidden = true;
@@ -334,7 +336,7 @@ const world = (() => {
   }
   modal.addEventListener('close', () => {
     if (!modal.classList.contains('room-open')) return;
-    modal.classList.remove('room-open');
+    modal.classList.remove('room-open', 'reading-open');
     modal.setAttribute('aria-labelledby', 'modal-title');
     if (Number.isInteger(history.state?.homeRoom)) {
       closingRoom = true;
@@ -364,3 +366,4 @@ const world = (() => {
   if (Number.isInteger(history.state?.homeRoom)) queueMicrotask(() => restoreRoomState(history.state));
   return { setZoom, detail, nextStop, restoreRoomState };
 })();
+
