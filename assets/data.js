@@ -81,7 +81,7 @@ const rooms = [
   {
     label:'03 / Record player', title:'Music',
     description:'A soundtrack for everyday life.',
-    rect:[280,510,382,210], art:'03-music', overlap:12,
+    rect:[280,510,382,210], art:'03-music', overlap:12, collection:'music-collection',
     note:'Music can change the pace of a moment. It can bring energy to a familiar routine or leave a little space to pause and think.'
   },
   {

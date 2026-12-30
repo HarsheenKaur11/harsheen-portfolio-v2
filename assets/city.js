@@ -249,8 +249,8 @@ const world = (() => {
     selected = (i + rooms.length) % rooms.length;
     const { label, title, description, template, collection, note, art, overlap, links = [] } = rooms[selected];
     const stage = detail.querySelector('.room-stage');
-    const focusTitle = trigger || stage.contains(document.activeElement) || detail.querySelector('.writing-archive:focus-within');
-    detail.querySelector('.writing-archive')?.remove();
+    const focusTitle = trigger || stage.contains(document.activeElement) || detail.querySelector('[data-collection]:focus-within');
+    detail.querySelector('[data-collection]')?.remove();
     if (template) {
       stage.replaceChildren($(template).content.cloneNode(true));
     } else {
@@ -274,9 +274,17 @@ const world = (() => {
         </article>`;
     }
     if (collection) {
-      stage.after($(collection).content.cloneNode(true));
-      stage.querySelector('.room-story').insertAdjacentHTML('beforeend',
-        '<a class="writing-jump" href="#unwritten-chapters" data-writing-link>The Unwritten Chapters ↓</a>');
+      const section = $(collection).content.firstElementChild.cloneNode(true);
+      section.dataset.collection = collection;
+      if (collection === 'music-collection') renderMusicShelf(section, musicShelf);
+      const heading = section.querySelector('h4');
+      const jump = document.createElement('a');
+      jump.className = collection === 'music-collection' ? 'music-jump' : 'writing-jump';
+      jump.href = '#' + heading.id;
+      jump.textContent = heading.textContent + ' ↓';
+      jump.dataset.collectionLink = '';
+      stage.querySelector('.room-story').append(jump);
+      stage.after(section);
     }
     const image = stage.querySelector('img');
     if (image) image.onerror = () => image.hidden = true;
@@ -290,7 +298,7 @@ const world = (() => {
     modal.querySelector('.home-view').hidden = false;
     modal.querySelector('.room-detail').hidden = true;
     modal.querySelector('.room-stage').replaceChildren();
-    modal.querySelector('.writing-archive')?.remove();
+    modal.querySelector('[data-collection]')?.remove();
     modal.querySelectorAll('[data-room]').forEach(b => {
       b.setAttribute('aria-pressed', String(+b.dataset.room === selected));
     });
@@ -308,16 +316,16 @@ const world = (() => {
     history.replaceState({ homeRoom: selected }, '');
   }
   modal.addEventListener('click', (e) => {
-    const writingLink = e.target.closest('[data-writing-link]');
+    const collectionLink = e.target.closest('[data-collection-link], [data-writing-link]');
     const sizeButton = e.target.closest('[data-verse-size]');
-    if (writingLink || sizeButton) {
+    if (collectionLink || sizeButton) {
       // Stay inside the current room and leave the city's URL and history intact.
       e.preventDefault();
       let target;
-      if (writingLink) {
-        const heading = $(writingLink.hash.slice(1));
+      if (collectionLink) {
+        const heading = $(collectionLink.hash.slice(1));
         heading.focus({ preventScroll: true });
-        target = heading.closest('.verse-piece, .writing-preface, nav');
+        target = heading.closest('.verse-piece, .writing-preface, nav, [data-collection]');
       } else {
         target = sizeButton.closest('.verse-piece');
         const large = target.classList.toggle('verse-large');
