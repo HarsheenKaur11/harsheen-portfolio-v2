@@ -3,14 +3,14 @@ function renderTravelBoard(board) {
     ['shimla-sun', 'Shimla', 'The sun just above the mountain ridges, framed by a dark cedar silhouette.', 'wide'],
     ['chail', 'Chail', 'A little red house nestled among evergreens on a misty hillside.'],
     ['jaipur', 'Jaipur', 'A peacock on a woodland path seen through bright green leaves.'],
-    ['stone', 'Carved in stone', 'Rows of elaborate stone carvings in warm sunlight against a blue sky.'],
+    ['stone', 'Gwalior', 'Rows of elaborate stone carvings in warm sunlight against a blue sky.'],
     ['nursery', 'Sunder Nursery', 'A red jar raised under a gold parasol beside a garden fountain.'],
     ['mussoorie', 'Mussoorie', 'Houses climbing a sunlit hillside, seen from a balcony.', 'wide'],
     ['shimla', 'Shimla', 'A red fire engine outside a stone building with three dormer windows.'],
     ['satpura', 'Satpura Tiger Reserve', 'A wooden sign in Hindi at Madhai, with two carved squirrels.', 'square'],
-    ['brick', 'Brick by brick', 'A tree overlooking the terraces and circular foundations of red brick ruins.', 'square'],
-    ['fields', 'Last light', 'The sun touching the tree line beyond a green field.'],
-    ['maham', 'Maham', 'A lone tree against layers of hazy blue hills.', 'wide']
+    ['brick', 'Nalanda University', 'A tree overlooking the terraces and circular foundations of red brick ruins.', 'square'],
+    ['fields', 'Punjab', 'The sun touching the tree line beyond a green field.'],
+    ['maham', 'Nahan', 'A lone tree against layers of hazy blue hills.', 'wide']
   ];
   const prints = board.querySelector('.travel-prints');
   const viewer = board.querySelector('.travel-viewer');
