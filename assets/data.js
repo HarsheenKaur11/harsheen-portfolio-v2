@@ -87,7 +87,7 @@ const rooms = [
   {
     label:'04 / Travel wall', title:'Travelling',
     description:'Exploring places and collecting new perspectives.',
-    rect:[686,510,359,210], art:'04-travelling', overlap:10,
+    rect:[686,510,359,210], art:'04-travelling', overlap:10, collection:'travel-collection',
     note:'What catches my attention in a new place is often an everyday detail, like the shape of a doorway or the sounds of a street waking up.'
   },
   {

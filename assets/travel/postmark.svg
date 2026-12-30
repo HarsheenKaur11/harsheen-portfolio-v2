@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 128" fill="none" stroke="#99472e" stroke-width="1.7" stroke-linejoin="round">
+  <defs>
+    <path id="rim" d="M59 64a46 46 0 1 1 92 0"/>
+    <path id="wave" d="M1 51c19-13 37 12 56-1"/>
+  </defs>
+  <circle cx="105" cy="64" r="58"/>
+  <circle cx="105" cy="64" r="54" stroke-width="1"/>
+  <circle cx="105" cy="64" r="39"/>
+  <text fill="#99472e" stroke="none" font-family="Georgia,serif" font-weight="bold" font-size="10" letter-spacing="2.4"><textPath href="#rim" startOffset="50%" text-anchor="middle">HARSHEEN KAUR</textPath></text>
+  <path d="M69 75l22-28 14 17 9-11 8 11 6-8 12 17M77 65l14-8 4 5 4-4m10 2 5 1 3-4m-44 23h64m-55 5h45m-39 5h32"/>
+  <circle cx="115" cy="42" r="6"/>
+  <path d="M68 90l3 1 2-3v4l4 1-4 1-1 4-1-4-4-1zm68 0 3 1 2-3v4l4 1-4 1-1 4-1-4-4-1z"/>
+  <text x="105" y="115" text-anchor="middle" fill="#99472e" stroke="none" font-size="10" font-family="Georgia,serif" letter-spacing="2">INDIA</text>
+  <use href="#wave"/><use href="#wave" y="7"/><use href="#wave" y="14"/><use href="#wave" y="21"/><use href="#wave" y="28"/>
+</svg>

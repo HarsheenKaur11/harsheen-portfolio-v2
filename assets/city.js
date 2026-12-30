@@ -277,9 +277,10 @@ const world = (() => {
       const section = $(collection).content.firstElementChild.cloneNode(true);
       section.dataset.collection = collection;
       if (collection === 'music-collection') renderMusicShelf(section, musicShelf);
+      if (collection === 'travel-collection') renderTravelBoard(section);
       const heading = section.querySelector('h4');
       const jump = document.createElement('a');
-      jump.className = collection === 'music-collection' ? 'music-jump' : 'writing-jump';
+      jump.className = collection.replace('-collection', '-jump');
       jump.href = '#' + heading.id;
       jump.textContent = heading.textContent + ' ↓';
       jump.dataset.collectionLink = '';
