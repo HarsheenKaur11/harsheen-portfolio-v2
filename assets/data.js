@@ -75,7 +75,7 @@ const rooms = [
   {
     label:'02 / Writing desk', title:'Creative writing',
     description:'A place for imagination, expression and storytelling.',
-    rect:[686,267,359,218], art:'02-creative-writing', overlap:15,
+    rect:[686,267,359,218], art:'02-creative-writing', overlap:15, collection:'writing-collection',
     note:'A small observation can become a scene, a character or a question. I like exploring how a story changes when someone else gets to tell it.'
   },
   {

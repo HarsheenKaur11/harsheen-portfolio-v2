@@ -1,0 +1,256 @@
+/* The Writing Room keeps its original stage and controls around this collection. */
+@font-face {
+  font-family: "Writing Devanagari";
+  src: url("noto-serif-devanagari.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+.writing-jump {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 3px 0 -8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.writing-archive {
+  --display-face: "Library", Georgia, serif;
+  --ink-color: #382c23;
+  --accent-color: #805226;
+  --hairline: #b997626e;
+  --sheet: #fbf4e5;
+  margin-top: clamp(24px, 4vw, 44px);
+  background: var(--sheet) url("../reading/paper.svg");
+  color: var(--ink-color);
+  container-type: inline-size;
+  font: 16px/1.7 "Segoe UI", Arial, sans-serif;
+  text-align: left;
+}
+.after-dark .writing-archive {
+  --sheet: #292320;
+  --ink-color: #f7edda;
+  --accent-color: #e7c28e;
+  --hairline: #d6b37870;
+}
+.writing-archive :is(h4,h5,ol,p,blockquote) {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+}
+.writing-archive :is(h4,h5) {
+  font-family: var(--display-face);
+  font-weight: 600;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+.writing-archive a { color: var(--accent-color); text-decoration: none; }
+.writing-archive a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.writing-archive :is(a,button):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.writing-archive :is(h4,h5):focus { outline: none; }
+.writing-preface nav { scroll-margin-top: 14px; }
+
+/* Title leaf and contents */
+.writing-preface {
+  padding: clamp(35px,6cqw,62px) 8% clamp(40px,7cqw,75px);
+  border-top: 4px double var(--hairline);
+  text-align: center;
+}
+.writing-flourish { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.writing-flourish::before, .writing-flourish::after {
+  content: "";
+  width: min(15%,82px);
+  border-top: 1px solid var(--hairline);
+}
+.after-dark .writing-flourish img { filter: brightness(1.75); }
+.writing-preface h4 {
+  letter-spacing: -.04em;
+  margin: 16px auto 10px;
+  font-size: clamp(41px,7.5cqw,77px);
+}
+.writing-preface .writing-subtitle {
+  font: italic 500 clamp(21px,2.9cqw,29px)/1.25 var(--display-face);
+  color: var(--accent-color);
+  text-wrap: balance;
+}
+.writing-intro { max-width: 610px; margin: 34px auto 40px; text-wrap: pretty; }
+.writing-intro p + p { margin-top: 16px; }
+.writing-preface nav { display: block; }
+.writing-preface h5 {
+  font-size: clamp(26px,3.6cqw,36px);
+  margin: 0 0 14px;
+  letter-spacing: -.02em;
+}
+.writing-preface ol {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  column-gap: 5%;
+  list-style: none;
+  text-align: left;
+}
+.writing-preface li { border-top: 1px solid var(--hairline); display: flex; }
+.writing-preface a {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 12px 0;
+  gap: 15px;
+  color: var(--ink-color);
+  font: 600 clamp(19px,2.4cqw,24px)/1.15 var(--display-face);
+}
+.writing-preface a span { color: var(--accent-color); font: italic 500 23px var(--display-face); }
+
+/* Alternating manuscript pages */
+.verse-piece {
+  --art-width: 25%;
+  display: grid;
+  grid-template-columns: var(--art-width) minmax(0,1fr);
+  gap: 5%;
+  position: relative;
+  padding: clamp(40px,7cqw,76px) 5.5%;
+  background: var(--sheet) url("../reading/paper.svg");
+  color: var(--ink-color);
+  border-top: 1px solid var(--hairline);
+}
+.verse-piece:nth-of-type(even) { grid-template-columns: minmax(0,1fr) var(--art-width); }
+.verse-piece:nth-of-type(even) .verse-art { grid-area: 1/2; }
+.verse-piece.doorway {
+  --sheet: #332e29;
+  --ink-color: #fff1d7;
+  --accent-color: #e6c58a;
+  --hairline: #e2c08a5c;
+  box-shadow: inset 0 12px 30px #160c0629;
+}
+.verse-piece.sunlight { --sheet: #f4e2be; --accent-color: #814119; }
+.verse-piece.manuscript { --sheet: #f9f0df; --accent-color: #625530; }
+.verse-piece.kite { --sheet: #fff9ee; --accent-color: #8a482a; }
+.after-dark .verse-piece.doorway { --sheet: #221e1c; }
+.after-dark .verse-piece.sunlight { --sheet: #412d21; --accent-color: #ffcf83; }
+.after-dark .verse-piece.manuscript { --sheet: #2b2b22; --accent-color: #ddce9b; }
+.after-dark .verse-piece.kite { --sheet: #3c3029; --accent-color: #ffcca7; }
+.verse-art {
+  align-self: start;
+  position: sticky;
+  top: max(98px, 23dvh);
+}
+.verse-art img {
+  display: block;
+  width: min(100%,235px);
+  height: auto;
+  margin: auto;
+  filter: drop-shadow(0 5px 6px #39261614);
+}
+.verse-tools, .verse-credit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  color: var(--accent-color);
+}
+.verse-tools > span {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+.verse-tools em { font: italic 500 29px var(--display-face); letter-spacing: -.03em; }
+.verse-tools button, .verse-credit a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+  background: transparent;
+  color: inherit;
+  border: none;
+  font: 600 13px/1.25 "Segoe UI", Arial, sans-serif;
+  min-height: 44px;
+  cursor: pointer;
+}
+.verse-tools button span { font: 20px/1 Georgia, serif; }
+.verse-tools button:is(:hover,[aria-pressed=true]) { text-decoration: underline; text-underline-offset: 4px; }
+.verse-page h5 {
+  font-size: clamp(29px,4.25cqw,46px);
+  margin: 14px 0 30px;
+  letter-spacing: -.022em;
+}
+.verse-page .verse-lines {
+  white-space: pre-wrap;
+  text-wrap-style: pretty;
+  font: clamp(17px,2.05cqw,20px)/1.73 Georgia, "Times New Roman", serif;
+  overflow-wrap: anywhere;
+}
+.verse-page .verse-lines:lang(hi) {
+  font-family: "Writing Devanagari", "Nirmala UI", serif;
+  line-height: 2;
+  font-size: clamp(18px,2.1cqw,21px);
+}
+.manuscript .verse-page { padding-left: 5%; border-left: 3px double var(--hairline); }
+.verse-credit {
+  margin-top: 32px;
+  border-top: 1px solid var(--hairline);
+  padding-top: 10px;
+}
+.verse-credit small { font-size: 13px; line-height: 1.6; }
+.verse-piece.verse-large { display: block; }
+.verse-large .verse-art { display: none; }
+.verse-large .verse-page { max-width: 810px; margin: auto; }
+.verse-large .verse-lines, .verse-large .verse-lines:lang(hi) { font-size: clamp(21px,2.65cqw,25px); }
+.verse-large .verse-lines { line-height: 1.85; }
+.writing-finale {
+  background: #29342f url("../reading/paper.svg");
+  color: #fff6e4;
+  padding: clamp(50px,8cqw,82px) 9% 36px;
+  text-align: center;
+}
+.writing-finale blockquote {
+  max-width: 720px;
+  margin: 0 auto;
+  font: italic 500 clamp(28px,4.2cqw,43px)/1.19 var(--display-face);
+  text-wrap: balance;
+}
+.writing-finale p { color: #efd3a3; font: 500 29px/1.3 "Journal Hand",cursive; margin: 20px auto 45px; }
+.writing-finale footer {
+  max-width: 640px;
+  margin: auto;
+  padding-top: 21px;
+  border-top: 1px solid #c9ac776b;
+  color: #efdfc6;
+  font: 13px/1.65 "Segoe UI",Arial,sans-serif;
+}
+.room-detail:has(.writing-archive) .room-controls { z-index: 1; border-top: 1px solid var(--line); }
+@media (prefers-reduced-motion:no-preference) {
+  .writing-preface { animation: room-arrival .45s ease-out; }
+  @supports (animation-timeline:view()) {
+    .verse-art img, .writing-finale blockquote {
+      animation: verse-arrival linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+    @keyframes verse-arrival { from { opacity: .38; transform: translateY(8px); } }
+  }
+}
+@container (max-width: 670px) {
+  .writing-preface { padding-inline: 6%; }
+  .writing-preface ol { grid-template-columns: 1fr; }
+  .writing-intro { text-align: left; }
+  .verse-piece, .verse-piece:nth-of-type(even) { display: block; padding-inline: 6%; }
+  .verse-art { position: static; margin-bottom: 18px; }
+  .verse-art img { width: min(42%,152px); }
+  .verse-tools > span { font-size: 9px; gap: 6px; letter-spacing: .1em; }
+  .verse-tools button { font-size: 12px; }
+  .verse-page h5 { margin: 12px 0 24px; }
+  .verse-credit { display: block; }
+  .verse-credit small { display: block; }
+  .manuscript .verse-page { padding-left: 0; border: none; }
+  .verse-large { padding-inline: 4%; }
+}
+@media (max-height: 550px) {
+  .verse-art { top: 66px; }
+  .verse-art img { max-height: 49dvh; object-fit: contain; }
+}

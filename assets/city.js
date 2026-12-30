@@ -247,9 +247,10 @@ const world = (() => {
       modal.setAttribute('aria-labelledby', 'hobby-title');
     }
     selected = (i + rooms.length) % rooms.length;
-    const { label, title, description, template, note, art, overlap, links = [] } = rooms[selected];
+    const { label, title, description, template, collection, note, art, overlap, links = [] } = rooms[selected];
     const stage = detail.querySelector('.room-stage');
-    const focusTitle = trigger || stage.contains(document.activeElement);
+    const focusTitle = trigger || stage.contains(document.activeElement) || detail.querySelector('.writing-archive:focus-within');
+    detail.querySelector('.writing-archive')?.remove();
     if (template) {
       stage.replaceChildren($(template).content.cloneNode(true));
     } else {
@@ -272,6 +273,11 @@ const world = (() => {
           </div>
         </article>`;
     }
+    if (collection) {
+      stage.after($(collection).content.cloneNode(true));
+      stage.querySelector('.room-story').insertAdjacentHTML('beforeend',
+        '<a class="writing-jump" href="#unwritten-chapters" data-writing-link>The Unwritten Chapters ↓</a>');
+    }
     const image = stage.querySelector('img');
     if (image) image.onerror = () => image.hidden = true;
     modal.scrollTop = 0;
@@ -284,6 +290,7 @@ const world = (() => {
     modal.querySelector('.home-view').hidden = false;
     modal.querySelector('.room-detail').hidden = true;
     modal.querySelector('.room-stage').replaceChildren();
+    modal.querySelector('.writing-archive')?.remove();
     modal.querySelectorAll('[data-room]').forEach(b => {
       b.setAttribute('aria-pressed', String(+b.dataset.room === selected));
     });
@@ -301,6 +308,28 @@ const world = (() => {
     history.replaceState({ homeRoom: selected }, '');
   }
   modal.addEventListener('click', (e) => {
+    const writingLink = e.target.closest('[data-writing-link]');
+    const sizeButton = e.target.closest('[data-verse-size]');
+    if (writingLink || sizeButton) {
+      // Stay inside the current room and leave the city's URL and history intact.
+      e.preventDefault();
+      let target;
+      if (writingLink) {
+        const heading = $(writingLink.hash.slice(1));
+        heading.focus({ preventScroll: true });
+        target = heading.closest('.verse-piece, .writing-preface, nav');
+      } else {
+        target = sizeButton.closest('.verse-piece');
+        const large = target.classList.toggle('verse-large');
+        sizeButton.setAttribute('aria-pressed', String(large));
+        sizeButton.innerHTML = large ? '<span aria-hidden="true">↙</span> Collapse' : '<span aria-hidden="true">↗</span> Expand';
+      }
+      target.scrollIntoView({
+        block: 'start',
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+      });
+      return;
+    }
     const b = e.target.closest('button');
     if (!b) return;
     if (b.dataset.room !== undefined) {
