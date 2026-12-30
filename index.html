@@ -60,7 +60,7 @@
 <dialog class="modal" id="modal" aria-labelledby="modal-title"><div class="modal-top"><h2 id="modal-title"></h2><button data-home>Back to My Home</button><button data-light hidden></button><button class="close" aria-label="Close dialog">×</button></div><div class="modal-body" id="modal-body"></div><div class="modal-footer" id="modal-footer" hidden></div></dialog>
 <template id="music-collection">
   <section class="music-shelf" aria-labelledby="record-shelf-title">
-    <div class="shelf-front">
+    <div class="shelf-front" tabindex="-1" role="group" aria-labelledby="record-shelf-title">
       <div class="shelf-record" aria-hidden="true">
         <div class="vinyl-disc">
           <div class="vinyl-label">
@@ -86,6 +86,8 @@
         <button class="vinyl-motion" type="button">Spin the vinyl</button>
       </div>
     </div>
+    <div class="shelf-shortcuts" role="group" aria-label="Jump to a track list"></div>
+    <p class="music-credits">All songs are copyrighted by their respective music labels and rights holders. Listening links open on the original platforms.</p>
   </section>
 </template>
 <template id="writing-collection">

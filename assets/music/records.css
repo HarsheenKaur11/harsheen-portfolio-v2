@@ -35,7 +35,7 @@
   grid-template-columns: 50% minmax(0,1fr);
   gap: 6%;
   align-items: center;
-  padding: 8% 6%;
+  padding: 6%;
 }
 .music-shelf h4,.music-shelf h5 {
   font: 600 clamp(40px,6cqw,68px)/1.03 var(--shelf-face);
@@ -175,6 +175,36 @@
 .shelf-sleeve { font: 700 clamp(9px,1.3cqw,13px)/1.2 Georgia,serif; letter-spacing: .22em; }
 
 /* Track listings */
+.shelf-shortcuts {
+  display: flex;
+  margin: 0 6%;
+  border-top: 1px solid var(--shelf-line);
+  padding-block: 12px;
+}
+.shelf-shortcut {
+  flex: 1;
+  display: grid;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  padding: 8px 3px;
+  font: 600 clamp(18px,3cqw,26px)/1.2 var(--shelf-face);
+  color: inherit;
+  cursor: pointer;
+}
+.shelf-shortcut + .shelf-shortcut { border-left: 1px solid var(--shelf-line); }
+.shelf-shortcut:hover { color: var(--shelf-accent); }
+.music-shelf .music-credits {
+  margin: 0 6%;
+  padding: 24px 0 30px;
+  border-top: 1px double var(--shelf-line);
+  color: inherit;
+  font: 14px/1.6 "Segoe UI",Arial,sans-serif;
+  text-align: center;
+  text-wrap: balance;
+}
+.music-shelf h5:focus-visible { outline: 2px solid var(--shelf-accent); outline-offset: 6px; }
+.shelf-front:focus-visible { outline: 2px solid var(--shelf-accent); outline-offset: -2px; }
 .shelf-side { margin-inline: 6%; padding: 5% 0; border-top: 1px solid var(--shelf-line); }
 .music-shelf h5 {
   display: flex;
@@ -235,7 +265,7 @@
   .vinyl-motion { display: none; }
 }
 @container (max-width: 600px) {
-  .shelf-front { display:block; text-align:center; padding-block:42px; }
+  .shelf-front { display:block; text-align:center; padding-block:32px 24px; }
   .shelf-record { width: min(96%,340px); margin:0 auto 36px; }
   .sleeve-print span:first-child { font-size: 7cqw; }
   .vinyl-motion { margin-inline: auto; }
