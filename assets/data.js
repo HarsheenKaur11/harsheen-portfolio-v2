@@ -58,13 +58,13 @@ const buildings = [
    plate:[778,552,173,47], points:'564,471 564,347 608,326 608,302 651,285 679,254 735,228 755,217 755,208 798,208 798,220 867,250 903,281 945,305 945,326 988,347 988,473 863,503 844,530 703,530 694,500'},
   {id:'skills',title:'Skills Studio',detail:'Technical and professional skills',image:'skills-studio',
    plate:[1228,533,158,45], points:'1082,486 1082,372 1272,305 1286,327 1334,316 1353,344 1400,329 1419,356 1462,347 1492,386 1492,511 1360,556 1300,539 1150,507'},
-  {id:'home',title:'My Home',detail:'Six rooms of personal interests',image:'my-home-six-rooms',
+  {id:'home',title:'My Home',detail:'Reading, creative writing, music and travel',image:'my-home-six-rooms',
    plate:[591,817,152,52], points:'320,749 320,603 309,594 334,572 334,515 373,515 373,544 458,503 497,508 527,546 597,548 634,588 620,593 620,652 660,668 654,770 576,793 426,787'},
   {id:'contact',title:'Contact Café',detail:'Contact and general resume',image:'contact-cafe',
    plate:[1032,808,178,52], points:'989,628 1011,596 1012,565 1094,530 1150,538 1170,555 1286,573 1291,738 1198,781 1135,778 980,816 881,793 881,745 1004,707 1004,640'}
 ];
 
-// Window rectangles [x, y, width, height] on the 1199 × 1312 cutaway.
+// Window rectangles [x, y, width, height] on the 1199 × 1072 visible cutaway.
 // The crop stays 3:2. 'overlap' sets how far the panel can rise over each scene.
 const rooms = [
   {
@@ -89,19 +89,5 @@ const rooms = [
     description:'Exploring places and collecting new perspectives.',
     rect:[686,510,359,210], art:'04-travelling', overlap:10, collection:'travel-collection',
     note:'What catches my attention in a new place is often an everyday detail, like the shape of a doorway or the sounds of a street waking up.'
-  },
-  {
-    label:'05 / Studio', title:'Design',
-    description:'Finding beauty in thoughtful, useful experiences.',
-    rect:[280,744,382,211], art:'05-design', overlap:14,
-    note:'Where does the eye go first? I use spacing, colour and labels to make a busy dashboard easier to read.',
-    links:projects.filter(p=>p.demo && ['BreatheWise AI','Planora AI'].includes(p.n)).map(p=>({name:p.n,url:p.demo}))
-  },
-  {
-    label:'06 / Learning corner', title:'Learning',
-    description:'Staying curious and discovering something new.',
-    rect:[686,744,359,211], art:'06-learning', overlap:12,
-    note:'I test new ideas in small projects. My Python notebooks show how loops reveal letters in Hangman and functions score a hand of Blackjack.',
-    links:[{name:'Python notebooks',url:'https://github.com/HarsheenKaur11/100-projects-course'}]
   }
 ];

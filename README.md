@@ -48,7 +48,7 @@ Eight supplied single-pose clay cutouts share the map’s coordinate system. Mov
 
 Pick a window or its matching directory button to enter a room. Use the previous and next controls or the left and right arrow keys to move between rooms. Browser Back and **Back to My Home** return to the cottage. Escape and **Return to neighbourhood** close the dialog.
 
-The six entries in `rooms` in `assets/data.js` contain the original captions, editable notes, window coordinates and artwork filenames. The optional `links` list takes a name and URL for each item. The Design links reuse published project URLs. Learning links to the original Python course notebooks.
+The four entries in `rooms` in `assets/data.js` define Reading, Creative writing, Music and Travelling. The cottage displays the top two floors and porch of the original artwork. Window coordinates refer to the visible 1199 × 1072 area.
 
 Only the open room requests its background. Keep the 3:2 composition when exporting the two WebP sizes from the supplied artwork. The `overlap` percentage sets how far the text panel rises over the lower edge of each illustration. Very short landscape screens use a side panel. The text and controls work even if the image fails to load.
 

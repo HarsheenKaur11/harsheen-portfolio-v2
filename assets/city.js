@@ -200,18 +200,20 @@ const world = (() => {
   );
 
   function house() {
+    const cottage = `src="assets/world/my-home-six-rooms.webp" width="1199" height="1312"
+          srcset="assets/world/my-home-six-rooms-sm.webp 600w, assets/world/my-home-six-rooms.webp 1199w"
+          sizes="(max-width: 700px) 90vw, 490px"`;
     return `<div class="home-view">
       <div class="house">
-        <img src="assets/world/my-home-six-rooms.webp" width="1199" height="1312"
-          srcset="assets/world/my-home-six-rooms-sm.webp 600w, assets/world/my-home-six-rooms.webp 1199w"
-          sizes="(max-width: 700px) 90vw, 490px" alt="Cottage cutaway with three floors of paired rooms, from the library to the learning corner">
+        <img ${cottage} alt="Cottage with reading and writing rooms above the music and travel rooms">
+        <img ${cottage} class="house-porch" alt="">
         ${rooms
           .map(
             (
               { title, rect: [a, b, w, h] },
               i,
             ) => `<button data-room="${i}" aria-label="${title}" aria-pressed="false"
-          style="left:${pct(a, 1199)};top:${pct(b, 1312)};width:${pct(w, 1199)};height:${pct(h, 1312)}">
+          style="left:${pct(a, 1199)};top:${pct(b, 1072)};width:${pct(w, 1199)};height:${pct(h, 1072)}">
           <span>${title}</span></button>`,
           )
           .join('')}

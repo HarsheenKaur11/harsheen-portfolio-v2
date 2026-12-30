@@ -431,13 +431,26 @@ body:has(.world-modal[open]) {
 .house {
   position: relative;
   width: min(100%, 56dvh);
+  aspect-ratio: 1199 / 1072;
+  overflow: hidden;
+  border-radius: 14px;
   margin: auto;
 }
+/* Frame the top two floors and the porch from the same responsive artwork. */
 .house img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 14px;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.house .house-porch {
+  object-position: bottom;
+  /* Join at the roof tiles, preserving the sloping eave and blending the garden. */
+  clip-path: polygon(0 67.16%, 87.5% 67.16%, 87.5% 64%, 100% 64%, 100% 100%, 0 100%);
+  mask-image: linear-gradient(to right, transparent 5%, black 12%),
+              linear-gradient(transparent 68%, black 76%);
 }
 .house button {
   position: absolute;
