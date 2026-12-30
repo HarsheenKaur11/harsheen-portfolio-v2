@@ -54,6 +54,8 @@ Only the open room requests its background. Keep the 3:2 composition when export
 
 ## Content and publication notes
 
+© 2026 Harsheen Kaur. All rights reserved. Please ask before reusing original writing, photography, design or code. Third-party materials remain subject to their respective owners’ rights and licences.
+
 The three source resumes describe the original four projects and nine certifications. The portfolio also includes four newer projects. Samvaad has been omitted from both the site and the general resume to keep the professional profile consistent. The consolidated public-facing resume omits the original phone number and postal code; email and LinkedIn are retained. Review these contact details before hosting.
 
 [FactShield](https://factshield-harsheen.vercel.app/), [StockMinds](https://stockminds.vercel.app/), and [The Eleventh Hour](https://eleventh-hour-lime.vercel.app/) include screenshots of their live demos. Select “Browse as a guest” to view The Eleventh Hour storefront.

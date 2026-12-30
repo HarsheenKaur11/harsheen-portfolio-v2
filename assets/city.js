@@ -12,9 +12,8 @@ const world = (() => {
 
   scene.innerHTML = buildings
     .map(
-      ({ id, title, points, detail, plate: [x, y, w, h] }) => `
-    <button class="landmark" data-building="${id}" data-destination="${id}" aria-description="${detail}" title="${detail}"
-      style="--x:${pct(x, 1536)};--y:${pct(y, 1024)};--w:${pct(w, 1536)};--h:${pct(h, 1024)}">
+      ({ id, title, points, detail }) => `
+    <button class="landmark" data-building="${id}" data-destination="${id}" aria-description="${detail}" title="${detail}">
       <svg viewBox="0 0 1536 1024" aria-hidden="true"><polygon points="${points}"/></svg>
       <span class="plate">${title}</span>
     </button>`,
@@ -24,6 +23,13 @@ const world = (() => {
     .map(({ id, title }, i) => `<button data-destination="${id}"><span>${num(i)}</span>${title}</button>`)
     .join('');
   const signs = Array.from(scene.querySelectorAll('button'));
+  signs.forEach((sign, i) => {
+    const [x, y, w, h] = buildings[i].plate;
+    sign.style.setProperty('--x', pct(x, 1536));
+    sign.style.setProperty('--y', pct(y, 1024));
+    sign.style.setProperty('--w', pct(w, 1536));
+    sign.style.setProperty('--h', pct(h, 1024));
+  });
   const cast = mountResidents(scene);
   const startTour = $('start-tour'),
     guideBar = $('guide-bar'),
@@ -199,6 +205,15 @@ const world = (() => {
     true,
   );
 
+  function positionRooms() {
+    modal.querySelectorAll('.house [data-room]').forEach(button => {
+      const [x, y, w, h] = rooms[button.dataset.room].rect;
+      Object.assign(button.style, {
+        left: pct(x, 1199), top: pct(y, 1072), width: pct(w, 1199), height: pct(h, 1072)
+      });
+    });
+  }
+
   function house() {
     const cottage = `src="assets/world/my-home-six-rooms.webp" width="1199" height="1312"
           srcset="assets/world/my-home-six-rooms-sm.webp 600w, assets/world/my-home-six-rooms.webp 1199w"
@@ -209,11 +224,7 @@ const world = (() => {
         <img ${cottage} class="house-porch" alt="">
         ${rooms
           .map(
-            (
-              { title, rect: [a, b, w, h] },
-              i,
-            ) => `<button data-room="${i}" aria-label="${title}" aria-pressed="false"
-          style="left:${pct(a, 1199)};top:${pct(b, 1072)};width:${pct(w, 1199)};height:${pct(h, 1072)}">
+            ({ title }, i) => `<button data-room="${i}" aria-label="${title}" aria-pressed="false">
           <span>${title}</span></button>`,
           )
           .join('')}
@@ -406,5 +417,5 @@ const world = (() => {
   updateTour();
   setZoom(1);
   if (Number.isInteger(history.state?.homeRoom)) queueMicrotask(() => restoreRoomState(history.state));
-  return { setZoom, detail, nextStop, restoreRoomState };
+  return { setZoom, detail, nextStop, restoreRoomState, positionRooms };
 })();

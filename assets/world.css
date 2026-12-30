@@ -42,6 +42,15 @@
     background 0.5s,
     color 0.4s;
 }
+.city-copyright {
+  width: min(1540px, 93%);
+  margin: auto;
+  padding: 20px 0 28px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
 .city header,
 .city-wrap {
   width: min(1540px, 93%);

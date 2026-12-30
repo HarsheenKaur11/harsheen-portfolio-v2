@@ -32,7 +32,7 @@ function arcadeArt(id){
 function gameGrid(){
   return '<div class="game-grid">'+arcadeGames.map(g=>`
     <a class="game-tile" href="#${g.id}">
-      <span class="game-art" style="--tint:${g.color}">${arcadeArt(g.id)}</span>
+      <span class="game-art">${arcadeArt(g.id)}</span>
       <span class="game-copy">
         <strong>${g.title}</strong><span>${g.summary}</span>
         <span class="game-foot"><small>DAY ${String(g.day).padStart(2,'0')}</small><b>Play →</b></span>

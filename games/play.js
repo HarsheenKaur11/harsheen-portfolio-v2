@@ -15,8 +15,9 @@ function route(){
   document.title = (current ? current.title+' · ' : '')+'Mini Games · Harsheen Kaur';
   if(!current){
     main.innerHTML = `<h1>Mini Games</h1><p class="intro">Eight games from my Python course, adapted for the browser.</p>${gameGrid()}`;
+    main.querySelectorAll('.game-art').forEach((art,i)=>art.style.setProperty('--tint',arcadeGames[i].color));
   }else{
-    main.innerHTML = `<div class="shell" style="--tint:${current.color}">
+    main.innerHTML = `<div class="shell">
       <div class="bar"><a href="#">← All games</a><button id="restart" data-move="restart">↻ Restart</button></div>
       <section class="cabinet">
         <div class="banner">${arcadeArt(current.id)}<h2>${current.title}</h2></div>
@@ -25,6 +26,7 @@ function route(){
       </section>
       <a href="${notebook(current.day)}" target="_blank" rel="noopener">Day ${current.day} · Original Python notebook ↗</a>
     </div>`;
+    main.querySelector('.shell').style.setProperty('--tint',current.color);
     board = document.getElementById('board');
     move = games[current.id]();
   }
@@ -281,10 +283,11 @@ function coin(){
     }
     function render(){
       board.innerHTML=panel(`<div class="toss" aria-hidden="true">
-        <div class="disk" style="transform:rotateX(${face*180}deg)"><span>H</span><span>T</span></div>
+        <div class="disk"><span>H</span><span>T</span></div>
       </div>`+big(value===undefined?'Call the toss':sides[face]+'!')+
         'Streak '+run+' · Best '+best)+statusLine(value===undefined?'Which side will land face up?':
         'You called '+sides[value]+'. '+(Number(value)===face?'Correct!':'Try again.'))+choices(sides);
+      board.querySelector('.disk').style.transform='rotateX('+face*180+'deg)';
     }
     if(value===undefined) render();
     else return reveal('flipping',render);

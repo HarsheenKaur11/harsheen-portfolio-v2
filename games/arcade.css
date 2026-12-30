@@ -1,4 +1,5 @@
 @import url('tiles.css');
+footer{width:min(1140px,91%);margin:0 auto;padding:20px 0 30px;border-top:1px solid #30244830;text-align:center;font-size:13px}
 *{box-sizing:border-box}
 body{margin:0;color:#302448;background:linear-gradient(#614c9410 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,#614c9410 1px,transparent 1px) 0 0/30px 30px,#f4eeff;font:16px/1.5 'Trebuchet MS',Arial,sans-serif}
 a{color:inherit;font-weight:700;text-underline-offset:4px}
